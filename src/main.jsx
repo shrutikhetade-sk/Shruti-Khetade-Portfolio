@@ -1,6 +1,6 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, MemoryRouter, Route, Routes } from 'react-router-dom'
 import '@fontsource-variable/fraunces/full.css'
 import '@fontsource-variable/dm-sans'
 import './styles.css'
@@ -10,9 +10,12 @@ import CaseStudy from './pages/CaseStudy'
 import Parks from './pages/Parks'
 import NotFound from './pages/NotFound'
 
+// Preview builds (VITE_PREVIEW=1) use in-memory routing so they work inside a sandboxed frame.
+const Router = import.meta.env.VITE_PREVIEW ? MemoryRouter : BrowserRouter
+
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <BrowserRouter>
+    <Router>
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<Home />} />
@@ -21,6 +24,6 @@ createRoot(document.getElementById('root')).render(
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
-    </BrowserRouter>
+    </Router>
   </StrictMode>,
 )
