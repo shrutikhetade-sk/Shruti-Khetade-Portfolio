@@ -1,0 +1,140 @@
+// Case studies, in the order Shruti chose.
+// Only facts Shruti has stated are filled in. Everything marked `draft: true`
+// or left as `null` is placeholder content to write together.
+// `park` + `trails` are reserved for the 3D "Park Mode" (coming later).
+
+export const projects = [
+  {
+    slug: 'mmns',
+    title: 'Maryland Museum of Natural Sciences',
+    short: 'MMNS',
+    kind: 'UX Research & Web Design',
+    summary:
+      'Website redesign and rebrand for the museum following its recent name change — a 7-month capstone with a team of six.',
+    role: 'UX Researcher & Designer',
+    team: '6-person capstone team',
+    timeline: 'Nov 2026 – May 2027',
+    stampDate: '2026 – 27',
+    status: 'in-progress',
+    tags: ['UX Research', 'Web Design', 'Rebrand'],
+    color: 'green',
+    icon: 'museum',
+    park: null,
+  },
+  {
+    slug: 'hab-cti',
+    title: 'HAB-CTI Website',
+    short: 'HAB-CTI',
+    kind: 'UX Design & Project Management',
+    summary:
+      'Leading a 3-person iConsultancy team to turn client needs into information architecture, user flows and Figma wireframes for habctrl.info — then guiding the build in React, Tailwind and WordPress.',
+    role: 'UX Designer & Project Manager',
+    team: '3-person team · iConsultancy',
+    timeline: 'Mar 2026 – Present',
+    stampDate: '2026',
+    status: null,
+    tags: ['Information Architecture', 'Figma', 'React', 'WordPress'],
+    color: 'sky',
+    icon: 'bloom',
+    link: 'https://habctrl.info/',
+    park: null,
+  },
+  {
+    slug: 'acs',
+    title: 'ACS Publications Migration',
+    short: 'ACS',
+    kind: 'Front-End Development Internship',
+    summary:
+      'Designed and developed 3 responsive production pages and reusable UI components for content-heavy publishing during a CMS migration at the American Chemical Society.',
+    role: 'Frontend Developer Intern',
+    team: 'Designers & developers at ACS',
+    timeline: 'May 2026 – Aug 2026',
+    stampDate: 'Summer 2026',
+    status: null,
+    tags: ['UI Components', 'Accessibility', 'CMS Migration'],
+    color: 'coral',
+    icon: 'beakers',
+    park: null,
+  },
+  {
+    slug: 'toxicity',
+    title: 'Toxicity in Online Multiplayer Games',
+    short: 'Toxicity',
+    kind: 'Mixed-Methods UX Research',
+    summary:
+      'A team study using 6 interviews, 25 surveys and affinity mapping to understand how players experience toxicity — synthesized into personas and design recommendations.',
+    role: 'UX Researcher (team project)',
+    team: 'Research team',
+    timeline: null,
+    stampDate: 'UMD · HCI',
+    status: null,
+    tags: ['Interviews', 'Surveys', 'Affinity Mapping', 'Personas'],
+    color: 'plum',
+    icon: 'controller',
+    park: null,
+  },
+  {
+    slug: 'temu',
+    title: 'Temu Usability Evaluation & Redesign',
+    short: 'Temu',
+    kind: 'Usability Testing & Redesign',
+    summary:
+      'Moderated usability testing with 6 participants on navigation, hierarchy and accessibility, followed by three wireframe iterations to reduce clutter and pop-ups.',
+    role: 'UX Researcher & Designer',
+    team: null,
+    timeline: null,
+    stampDate: 'UMD · HCI',
+    status: null,
+    tags: ['Usability Testing', 'Wireframing', 'Mobile'],
+    color: 'yellow',
+    icon: 'tshirt',
+    park: null,
+  },
+  {
+    slug: 'arcon',
+    title: 'Cybersecurity Product UX at Arcon',
+    short: 'Arcon',
+    kind: 'UX Research & Front-End Engineering',
+    summary:
+      'Interviews, contextual inquiry and usability testing with 10+ stakeholders across 3 product teams, turned into flows and Angular dashboards that cut task time by ~30%.',
+    role: 'Software Developer',
+    team: '3 cybersecurity product teams',
+    timeline: 'May 2023 – Jul 2025',
+    stampDate: '2023 – 25',
+    status: null,
+    tags: ['UX Research', 'Interaction Design', 'Angular'],
+    color: 'plum',
+    icon: 'shield',
+    park: null,
+  },
+  {
+    slug: 'capgemini',
+    title: 'Industrial IoT Dashboards at Capgemini',
+    short: 'Capgemini',
+    kind: 'Data-Intensive Dashboard Design',
+    summary:
+      'Data-intensive dashboards for Industrial IoT platforms serving manufacturing clients, shaped by usability walkthroughs and client feedback sessions.',
+    role: 'Sr. Analyst / Software Engineer',
+    team: 'Led a 4-member dev team',
+    timeline: 'Nov 2020 – Apr 2023',
+    stampDate: '2020 – 23',
+    status: null,
+    tags: ['Dashboards', 'Data Visualization', 'Wireframes'],
+    color: 'green',
+    icon: 'dashboard',
+    park: null,
+  },
+]
+
+// Shared case-study outline. Each section becomes one "trail stop" in Park Mode.
+export const caseStudySections = [
+  { id: 'context', label: 'Context', prompt: 'Who was this for, and what was the situation?' },
+  { id: 'problem', label: 'The problem', prompt: 'What was broken or missing, and for whom?' },
+  { id: 'research', label: 'Research', prompt: 'Methods, participants, and what we learned.' },
+  { id: 'design', label: 'Design', prompt: 'Ideas, iterations and key decisions.' },
+  { id: 'testing', label: 'Testing & iteration', prompt: 'How the design was validated and changed.' },
+  { id: 'outcome', label: 'Outcome', prompt: 'What shipped and what changed (only verified numbers).' },
+  { id: 'reflection', label: 'Reflection', prompt: 'What I learned and would do differently.' },
+]
+
+export const getProject = (slug) => projects.find((p) => p.slug === slug)
