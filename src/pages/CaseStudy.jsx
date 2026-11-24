@@ -29,9 +29,16 @@ export default function CaseStudy() {
             <p className="eyebrow">
               <ProjectIcon name={p.icon} size={18} /> {p.kind}
               {p.status === 'in-progress' && <span className="badge">In progress</span>}
+              {p.nda && <span className="badge badge--nda">NDA</span>}
             </p>
             <h1 className="cs__title">{p.title}</h1>
             <p className="cs__summary">{p.summary}</p>
+            {p.nda && (
+              <p className="nda-note">
+                This work is under a non-disclosure agreement. Client names, data and screens are
+                left out or blurred; I'm happy to walk through the process in an interview.
+              </p>
+            )}
             {p.link && (
               <a className="btn btn--ghost" href={p.link} target="_blank" rel="noreferrer">Visit live site ↗</a>
             )}
@@ -62,8 +69,8 @@ export default function CaseStudy() {
               <div className="placeholder">
                 <p><strong>Content coming soon.</strong> {s.prompt}</p>
               </div>
-              <div className="placeholder placeholder--image" role="img" aria-label="Image placeholder">
-                <span>Visual placeholder</span>
+              <div className={`placeholder placeholder--image ${p.nda ? 'placeholder--nda' : ''}`} role="img" aria-label={p.nda ? 'Blurred visual, under NDA' : 'Image placeholder'}>
+                <span>{p.nda ? 'Visual blurred · NDA' : 'Visual placeholder'}</span>
               </div>
             </Reveal>
           ))}

@@ -6,6 +6,7 @@ import Reveal from '../components/Reveal'
 import { projects } from '../data/projects'
 import { contact, education, experience, skills, teaching } from '../data/resume'
 import { site } from '../data/site'
+import { trackEvent } from '../analytics'
 
 function Hero() {
   return (
@@ -17,10 +18,9 @@ function Hero() {
       <Dabs
         className="hero__dabs"
         items={[
-          [9, 6, 40, '#C987B9', 'dab'], [13, 14, 32, '#E2C2DA', 'dab'], [44, 5, 18, '#DBD56E', 'dot'],
-          [57, 13, 30, '#EE6352', 'dab'], [59, 20, 26, '#D24E3F', 'dab'], [56, 27, 22, '#EE6352', 'dab'],
-          [92, 38, 20, '#EE6352', 'dot'], [72, 60, 34, '#F7A76A', 'dab'], [64, 55, 22, '#DBD56E', 'dot'],
-          [84, 7, 18, '#DBD56E', 'dot'], [48, 66, 20, '#EE6352', 'dot'], [80, 66, 30, '#9C528B', 'dab'],
+          [2, 3, 30, '#C987B9', 'dab'], [44, 3, 18, '#DBD56E', 'dot'], [64, 9, 26, '#EE6352', 'dab'],
+          [66, 15, 20, '#D24E3F', 'dab'], [92, 38, 20, '#EE6352', 'dot'], [74, 56, 32, '#F7A76A', 'dab'],
+          [66, 50, 20, '#DBD56E', 'dot'], [84, 4, 18, '#DBD56E', 'dot'], [86, 62, 28, '#9C528B', 'dab'],
         ]}
       />
       <GardenBorder className="hero__garden" variant={1} />
@@ -66,6 +66,7 @@ function ProjectCard({ p, index }) {
           <p className="project__kind">
             <ProjectIcon name={p.icon} size={18} /> {p.kind}
             {p.status === 'in-progress' && <span className="badge">In progress</span>}
+            {p.nda && <span className="badge badge--nda">NDA</span>}
           </p>
           <h3 className="project__title">{p.title}</h3>
           <p className="project__summary">{p.summary}</p>
@@ -207,7 +208,7 @@ function Contact() {
         <p className="section__lede">I'm looking for full-time UX roles starting June 2027. I'd love to hear from you.</p>
         <a className="contact__email" href={`mailto:${contact.email}`}>{contact.email}</a>
         <div className="hero__ctas">
-          <a className="btn btn--primary" href={contact.resume} target="_blank" rel="noreferrer">Download resume</a>
+          <a className="btn btn--primary" href={contact.resume} target="_blank" rel="noreferrer" onClick={() => trackEvent('resume-download')}>Download resume</a>
           <a className="btn btn--ghost" href={contact.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a>
           <a className="btn btn--ghost" href={contact.github} target="_blank" rel="noreferrer">GitHub ↗</a>
         </div>

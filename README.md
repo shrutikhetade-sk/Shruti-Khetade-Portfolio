@@ -23,6 +23,7 @@ npm run build    # outputs to dist/
 
 - **Headshot:** add `public/headshot.jpg`, then set `photo: '/headshot.jpg'` in `src/data/site.js`.
 - **Resume:** add `public/Shruti_Khetade_Resume.pdf`.
+- **Analytics:** create a free site at goatcounter.com and put its code in `goatcounter` in `src/data/site.js`. Page views and resume downloads are counted; no cookies.
 
 ## Palette
 Main `#9C528B` plum, `#A1C349` green · Secondary `#EE6352` coral, `#66C7F4` sky · Highlight `#DBD56E`.

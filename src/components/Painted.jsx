@@ -198,11 +198,11 @@ export function Dabs({ items, className = '' }) {
 export function GardenBorder({ variant = 1, className = '' }) {
   const plants = variant === 1
     ? [
-        ['fern', 2, 230, 0.3], ['flower', 7, 'coral', 130, 120], ['blade', 12, 110, -12], ['flower', 17, 'plum', 105, 70],
-        ['fern', 22, 290, -0.2], ['flower', 29, 'sunset', 140, 150], ['blade', 35, 90, 10], ['flower', 40, 'plum', 95, 100],
-        ['fern', 47, 210, 0.4], ['flower', 53, 'sunset', 125, 60], ['blade', 58, 120, -8], ['flower', 64, 'coral', 140, 140],
-        ['fern', 71, 280, -0.3], ['flower', 77, 'plum', 110, 90], ['blade', 82, 100, 14], ['flower', 88, 'sunset', 130, 130],
-        ['fern', 95, 240, 0.2],
+        ['fern', 2, 200, 0.3], ['flower', 7, 'coral', 130, 120], ['blade', 12, 110, -12], ['flower', 17, 'plum', 105, 70],
+        ['fern', 22, 240, -0.2], ['flower', 29, 'sunset', 140, 130], ['blade', 35, 90, 10], ['flower', 40, 'plum', 95, 100],
+        ['fern', 47, 210, 0.4], ['flower', 53, 'sunset', 125, 60], ['blade', 58, 120, -8], ['flower', 64, 'coral', 140, 125],
+        ['fern', 71, 230, -0.3], ['flower', 77, 'plum', 110, 90], ['blade', 82, 100, 14], ['flower', 88, 'sunset', 130, 130],
+        ['fern', 95, 210, 0.2],
       ]
     : [
         ['blade', 3, 100, -10], ['flower', 8, 'plum', 110, 90], ['fern', 15, 220, 0.3], ['flower', 22, 'sunset', 130, 120],
@@ -226,6 +226,30 @@ export function GardenBorder({ variant = 1, className = '' }) {
           </div>
         )
       })}
+    </div>
+  )
+}
+
+/** Faint painted flowers fixed behind every page, kept to the edges so content stays in focus. */
+export function SiteBackdrop() {
+  const flowers = [
+    ['plum', 140, '-60px', '12%', -20], ['sunset', 170, '-90px', '50%', 15], ['coral', 110, '-30px', '80%', 40],
+    ['sunset', 150, 'calc(100% - 90px)', '8%', 10], ['plum', 120, 'calc(100% - 60px)', '42%', -30], ['coral', 160, 'calc(100% - 100px)', '72%', 25],
+  ]
+  return (
+    <div className="backdrop" aria-hidden="true">
+      {flowers.map(([paint, size, left, top, rot], i) => (
+        <PaintedFlower key={i} paint={paint} size={size} seed={60 + i} rotate={rot} className="backdrop__item" style={{ left, top }} />
+      ))}
+      <Fern height={320} seed={71} lean={0.3} className="backdrop__item backdrop__fern" style={{ left: '-20px', bottom: '-20px' }} />
+      <Fern height={280} seed={72} lean={-0.3} className="backdrop__item backdrop__fern" style={{ right: '-20px', bottom: '-20px' }} />
+      <Dabs
+        className="backdrop__dabs"
+        items={[
+          [1, 34, 26, '#C987B9', 'dab'], [2, 66, 18, '#EE6352', 'dot'], [3, 95, 20, '#DBD56E', 'dot'],
+          [97, 26, 22, '#EE6352', 'dab'], [96, 60, 18, '#DBD56E', 'dot'], [97, 90, 24, '#9C528B', 'dab'],
+        ]}
+      />
     </div>
   )
 }

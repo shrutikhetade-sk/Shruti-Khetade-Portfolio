@@ -27,10 +27,10 @@ export const projects = [
     short: 'HAB-CTI',
     kind: 'UX Design & Project Management',
     summary:
-      'Leading a 3-person iConsultancy team to turn client needs into information architecture, user flows and Figma wireframes for habctrl.info — then guiding the build in React, Tailwind and WordPress.',
+      'Led a 3-person iConsultancy team to turn client needs into information architecture, user flows and Figma wireframes for habctrl.info — then guided the build in React, Tailwind and WordPress.',
     role: 'UX Designer & Project Manager',
     team: '3-person team · iConsultancy',
-    timeline: 'Mar 2026 – Present',
+    timeline: 'Mar 2026 – Nov 2026',
     stampDate: '2026',
     status: null,
     tags: ['Information Architecture', 'Figma', 'React', 'WordPress'],
@@ -92,6 +92,7 @@ export const projects = [
   },
   {
     slug: 'arcon',
+    nda: true,
     title: 'Cybersecurity Product UX at Arcon',
     short: 'Arcon',
     kind: 'UX Research & Front-End Engineering',
@@ -109,6 +110,7 @@ export const projects = [
   },
   {
     slug: 'capgemini',
+    nda: true,
     title: 'Industrial IoT Dashboards at Capgemini',
     short: 'Capgemini',
     kind: 'Data-Intensive Dashboard Design',

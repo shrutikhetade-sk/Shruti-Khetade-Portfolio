@@ -9,6 +9,9 @@ import Home from './pages/Home'
 import CaseStudy from './pages/CaseStudy'
 import Parks from './pages/Parks'
 import NotFound from './pages/NotFound'
+import { initAnalytics } from './analytics'
+
+initAnalytics()
 
 // Preview builds (VITE_PREVIEW=1) use in-memory routing so they work inside a sandboxed frame.
 const Router = import.meta.env.VITE_PREVIEW ? MemoryRouter : BrowserRouter

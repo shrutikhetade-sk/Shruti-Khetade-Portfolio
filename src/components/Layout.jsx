@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
-import { PaintDefs, PaintedFlower } from './Painted'
+import { PaintDefs, PaintedFlower, SiteBackdrop } from './Painted'
+import { trackEvent, trackPage } from '../analytics'
 import { contact } from '../data/resume'
 
 const links = [
@@ -13,6 +14,10 @@ const links = [
 export default function Layout() {
   const [open, setOpen] = useState(false)
   const { pathname, hash } = useLocation()
+
+  useEffect(() => {
+    trackPage(pathname)
+  }, [pathname])
 
   // Close the mobile menu on navigation; scroll to #section or top.
   useEffect(() => {
@@ -30,6 +35,7 @@ export default function Layout() {
   return (
     <>
       <PaintDefs />
+      <SiteBackdrop />
       <a href="#main" className="skip-link">Skip to content</a>
       <header className="nav">
         <div className="nav__inner">
@@ -52,7 +58,7 @@ export default function Layout() {
                 {l.label}
               </Link>
             ))}
-            <a className="nav__link" href={contact.resume} target="_blank" rel="noreferrer">
+            <a className="nav__link" href={contact.resume} target="_blank" rel="noreferrer" onClick={() => trackEvent('resume-download')}>
               Resume
             </a>
             <NavLink to="/parks" className="btn btn--park">
@@ -61,10 +67,10 @@ export default function Layout() {
           </nav>
         </div>
       </header>
-      <main id="main" tabIndex={-1}>
+      <main id="main" className="site-main" tabIndex={-1}>
         <Outlet />
       </main>
-      <footer className="footer">
+      <footer className="footer site-main">
         <div className="footer__inner">
           <p>© {new Date().getFullYear()} Shruti Khetade · Designed & built by me with React</p>
           <p className="footer__links">

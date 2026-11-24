@@ -10,11 +10,11 @@ export const experience = [
   {
     role: 'UX Designer & Project Manager',
     org: 'iConsultancy (HAB-CTI)',
-    dates: 'Mar 2026 – Present',
+    dates: 'Mar 2026 – Nov 2026',
     points: [
-      'Lead a 3-person team in stakeholder meetings to gather requirements and translate client needs into information architecture, user flows, and Figma wireframes.',
-      'Present design concepts to the client and turn feedback into actionable design updates.',
-      'Guide implementation of approved designs using ReactJS, Tailwind CSS, and WordPress.',
+      'Led a 3-person team in stakeholder meetings to gather requirements and translate client needs into information architecture, user flows, and Figma wireframes.',
+      'Presented design concepts to the client and turned feedback into actionable design updates.',
+      'Guided implementation of approved designs using ReactJS, Tailwind CSS, and WordPress.',
     ],
   },
   {
