@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import Stamp from '../components/Stamp'
-import Flower from '../components/Flower'
+import { PaintedFlower } from '../components/Painted'
 import { projects } from '../data/projects'
 
 // Placeholder for the 3D gamified "Park Mode". The passport preview shows the
@@ -9,7 +9,7 @@ export default function Parks() {
   return (
     <section className="section parks">
       <div className="container">
-        <Flower className="parks__flower" size={120} petals={8} outer={['green', 'sky']} inner={['yellow']} center="coral" />
+        <PaintedFlower className="parks__flower" size={130} paint="sunset" seed={31} />
         <p className="eyebrow">Park Mode · Coming soon</p>
         <h1 className="section__title">Explore my work as national parks</h1>
         <p className="section__lede">

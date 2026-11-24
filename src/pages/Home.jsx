@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import Flower from '../components/Flower'
+import { Dabs, GardenBorder, PaintedFlower, PortraitFlower } from '../components/Painted'
 import Stamp from '../components/Stamp'
 import ProjectIcon from '../components/ProjectIcon'
 import Reveal from '../components/Reveal'
@@ -10,26 +10,30 @@ import { site } from '../data/site'
 function Hero() {
   return (
     <section className="hero" aria-labelledby="hero-name">
-      {/* decorative scattered blooms */}
-      <Flower className="hero__deco hero__deco--1" size={120} petals={6} outer={['sky']} inner={['plumLight']} center="yellow" />
-      <Flower className="hero__deco hero__deco--2" size={84} petals={5} outer={['coral']} inner={['yellow']} center="plum" />
-      <Flower className="hero__deco hero__deco--3" size={150} petals={8} outer={['green', 'greenLight']} inner={['sky']} center="coral" />
-      <Flower className="hero__deco hero__deco--4" size={64} petals={6} outer={['yellow']} inner={['coral']} center="plum" />
+      {/* scattered painted blooms and paint dabs, like the mug */}
+      <PaintedFlower className="hero__deco hero__deco--1" size={110} paint="plum" seed={5} rotate={-20} />
+      <PaintedFlower className="hero__deco hero__deco--2" size={80} paint="coral" seed={8} rotate={30} />
+      <PaintedFlower className="hero__deco hero__deco--3" size={70} paint="sky" petals={4} seed={12} />
+      <Dabs
+        className="hero__dabs"
+        items={[
+          [9, 6, 40, '#C987B9', 'dab'], [13, 14, 32, '#E2C2DA', 'dab'], [44, 5, 18, '#DBD56E', 'dot'],
+          [57, 13, 30, '#EE6352', 'dab'], [59, 20, 26, '#D24E3F', 'dab'], [56, 27, 22, '#EE6352', 'dab'],
+          [92, 38, 20, '#EE6352', 'dot'], [72, 60, 34, '#F7A76A', 'dab'], [64, 55, 22, '#DBD56E', 'dot'],
+          [84, 7, 18, '#DBD56E', 'dot'], [48, 66, 20, '#EE6352', 'dot'], [80, 66, 30, '#9C528B', 'dab'],
+        ]}
+      />
+      <GardenBorder className="hero__garden" variant={1} />
 
       <div className="hero__inner">
         <h1 id="hero-name" className="hero__name">
           <span className="hero__first">{site.firstName}</span>
           <span className="hero__flower">
-            <Flower
-              size={300}
-              petals={10}
-              outer={['plum', 'coral', 'plum', 'sky', 'plum']}
-              inner={['green', 'yellow']}
-              center="yellow"
+            <PortraitFlower
+              size={340}
               photo={site.photo}
               initials="SK"
               label={site.photo ? 'Headshot of Shruti Khetade' : undefined}
-              spin
             />
           </span>
           <span className="hero__last">{site.lastName}</span>
@@ -102,7 +106,8 @@ function About() {
     <section id="about" className="section section--tint" aria-labelledby="about-title">
       <div className="container about">
         <Reveal className="about__art" aria-hidden="true">
-          <Flower size={260} petals={7} outer={['green', 'sky']} inner={['coral', 'yellow']} center="plum" spin />
+          <PaintedFlower size={240} paint="sunset" seed={21} rotate={10} />
+          <PaintedFlower className="about__small" size={120} paint="plum" seed={22} rotate={-25} />
         </Reveal>
         <Reveal className="about__text" delay={100}>
           <p className="eyebrow">About me</p>
@@ -195,7 +200,7 @@ function Skills() {
 function Contact() {
   return (
     <section id="contact" className="section contact" aria-labelledby="contact-title">
-      <Flower className="contact__deco" size={220} petals={9} outer={['coral', 'yellow']} inner={['plum']} center="green" />
+
       <Reveal className="container contact__inner">
         <p className="eyebrow">Contact</p>
         <h2 id="contact-title" className="section__title">Let's grow something together.</h2>
@@ -207,6 +212,7 @@ function Contact() {
           <a className="btn btn--ghost" href={contact.github} target="_blank" rel="noreferrer">GitHub ↗</a>
         </div>
       </Reveal>
+      <GardenBorder className="contact__garden" variant={2} />
     </section>
   )
 }

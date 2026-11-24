@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
-import Flower from './Flower'
+import { PaintDefs, PaintedFlower } from './Painted'
 import { contact } from '../data/resume'
 
 const links = [
@@ -29,11 +29,12 @@ export default function Layout() {
 
   return (
     <>
+      <PaintDefs />
       <a href="#main" className="skip-link">Skip to content</a>
       <header className="nav">
         <div className="nav__inner">
           <Link to="/" className="nav__brand" aria-label="Shruti Khetade, home">
-            <Flower size={32} petals={6} bloom={false} center="yellow" />
+            <PaintedFlower size={36} paint="sunset" seed={2} />
             <span>Shruti Khetade</span>
           </Link>
           <button

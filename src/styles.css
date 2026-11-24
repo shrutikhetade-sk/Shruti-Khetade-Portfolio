@@ -27,7 +27,7 @@
   --yellow-500: #dbd56e; /* highlight */
   --yellow-800: #6b661a;
 
-  --cream: #fbf8ee;
+  --cream: #fffcf5; /* painted-ceramic white */
   --text: var(--plum-900);
   --text-muted: #6a4d63;
   --border: #e8dde4;
@@ -127,7 +127,7 @@ main:focus { outline: none; }
 /* ---------- Nav ---------- */
 .nav {
   position: sticky; top: 0; z-index: 50;
-  background: rgb(251 248 238 / 0.85);
+  background: rgb(255 252 245 / 0.88);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
 }
@@ -166,27 +166,34 @@ main:focus { outline: none; }
   .nav__menu .btn--park { margin-top: 0.5rem; }
 }
 
-/* ---------- Flowers ---------- */
-.flower { overflow: visible; }
-.flower__initials { font-family: var(--font-display); font-weight: 700; font-size: 26px; }
-.flower--bloom .flower__petal {
-  transform-box: fill-box; transform-origin: center bottom;
-  animation: bloom 0.9s var(--ease) both;
-  animation-delay: calc(var(--i) * 45ms);
+/* ---------- Painted flowers (style of Shruti's hand-painted mug) ---------- */
+.painted { overflow: visible; }
+.painted .petal { transform-box: view-box; transform-origin: 0 0; animation: bloom 1s var(--ease) both; animation-delay: calc(var(--i) * 70ms); }
+.portrait__initials { font-family: var(--font-display); font-weight: 700; font-size: 34px; fill: var(--plum-900); }
+.portrait__back { animation: sway 9s ease-in-out infinite; transform-origin: 0 0; }
+.portrait__front { animation: sway 7s ease-in-out infinite reverse; transform-origin: 0 0; }
+@keyframes bloom { from { opacity: 0; scale: 0.3; } to { opacity: 1; scale: 1; } }
+@keyframes sway { 0%, 100% { rotate: -3deg; } 50% { rotate: 3deg; } }
+@keyframes grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+
+.dabs { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+.dabs svg { position: absolute; overflow: visible; }
+
+.garden {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 320px;
+  pointer-events: none; z-index: 0; overflow: hidden;
 }
-.flower--spin .flower__ring--outer { transform-origin: 0 0; animation: spin 60s linear infinite; }
-.flower--spin .flower__ring--inner { transform-origin: 0 0; animation: spin 80s linear infinite reverse; }
-@keyframes bloom { from { opacity: 0; scale: 0.2; } to { opacity: 1; scale: 1; } }
-@keyframes spin { to { rotate: 360deg; } }
+.garden__item { position: absolute; bottom: -6px; transform-origin: bottom center; animation: grow 1.2s var(--ease) both; }
+.garden__item:nth-child(odd) { animation-delay: 0.15s; }
+.garden__flower { display: flex; flex-direction: column; align-items: center; width: 0; }
+.garden svg, .dabs svg, .hero__deco { max-width: none; }
+.garden__flower .garden__bloom { flex: none; margin-bottom: -28px; position: relative; z-index: 1; }
+.garden__flower .garden__stem { flex: none; }
 
 /* ---------- Hero ---------- */
 .hero {
   position: relative; overflow: hidden;
-  padding: clamp(2.5rem, 6vw, 5rem) 0 clamp(4rem, 8vw, 7rem);
-  background:
-    radial-gradient(60% 50% at 15% 20%, var(--plum-100) 0%, transparent 70%),
-    radial-gradient(50% 45% at 90% 75%, var(--green-100) 0%, transparent 70%),
-    radial-gradient(40% 35% at 80% 10%, var(--sky-100) 0%, transparent 70%);
+  padding: clamp(2.5rem, 6vw, 5rem) 0 clamp(15rem, 22vw, 19rem);
 }
 .hero__inner { position: relative; width: min(1200px, 100% - 3rem); margin-inline: auto; z-index: 1; }
 .hero__name {
@@ -201,24 +208,26 @@ main:focus { outline: none; }
 }
 .hero__first { grid-area: first; color: var(--plum-500); }
 .hero__last { grid-area: last; color: var(--plum-900); padding-left: clamp(1rem, 8vw, 7rem); }
-.hero__flower { grid-area: flower; width: clamp(180px, 28vw, 340px); }
-.hero__flower .flower { width: 100%; height: auto; filter: drop-shadow(0 16px 24px rgb(59 30 53 / 0.18)); }
+.hero__flower { grid-area: flower; width: clamp(200px, 30vw, 380px); }
+.hero__flower .painted { width: 100%; height: auto; }
 .hero__copy { max-width: 640px; margin-top: clamp(1.5rem, 4vw, 3rem); }
 .hero__headline { font-family: var(--font-display); font-size: clamp(1.4rem, 2.6vw, 2rem); line-height: 1.25; font-weight: 500; }
 .hero__headline::first-line { background: linear-gradient(transparent 62%, var(--yellow-500) 62%); }
 .hero__intro { font-size: 1.15rem; color: var(--text-muted); }
 .hero__ctas { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.5rem; }
-.hero__deco { position: absolute; opacity: 0.9; z-index: 0; }
-.hero__deco--1 { top: 6%; left: -30px; }
-.hero__deco--2 { bottom: 16%; right: 24%; }
-.hero__deco--3 { bottom: -50px; right: -40px; }
-.hero__deco--4 { top: 10%; right: 34%; }
+.hero__deco { position: absolute; z-index: 0; }
+.hero__deco--1 { top: 4%; left: -28px; }
+.hero__deco--2 { top: 44%; right: 3%; }
+.hero__deco--3 { top: 6%; left: 47%; }
+.hero__inner .hero__copy { position: relative; }
 
 @media (max-width: 700px) {
   .hero__name { grid-template-columns: 1fr; grid-template-areas: 'flower' 'first' 'last'; text-align: left; }
   .hero__flower { width: 200px; margin-bottom: 1rem; }
   .hero__last { padding-left: 0; }
-  .hero__deco--2, .hero__deco--4 { display: none; }
+  .hero__deco--1, .hero__deco--2, .hero__deco--3 { display: none; }
+  .hero__flower { width: 230px; }
+  .garden { height: 240px; transform: scale(0.8); transform-origin: bottom left; width: 125%; }
 }
 
 /* ---------- Sections ---------- */
@@ -289,10 +298,11 @@ main:focus { outline: none; }
 
 /* ---------- About ---------- */
 .about { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
-.about__art { display: grid; place-items: center; }
+.about__art { position: relative; display: grid; place-items: center; }
+.about__small { position: absolute; right: 4%; bottom: -10%; }
 .about__text p { font-size: 1.1rem; }
 .draft-note { font-size: 0.9rem !important; color: var(--coral-700); font-weight: 600; }
-@media (max-width: 760px) { .about { grid-template-columns: 1fr; } .about__art .flower { width: 180px; height: 180px; } }
+@media (max-width: 760px) { .about { grid-template-columns: 1fr; } .about__art > .painted:first-child { width: 180px; height: 180px; } }
 
 /* ---------- Experience ---------- */
 .timeline { list-style: none; margin: 0; padding: 0; border-left: 3px solid var(--plum-200); }
@@ -332,7 +342,7 @@ main:focus { outline: none; }
 .skills__group--coral .chips li { background: var(--coral-100); }
 
 /* ---------- Contact ---------- */
-.contact { overflow: hidden; text-align: center; }
+.contact { overflow: hidden; text-align: center; padding-bottom: clamp(14rem, 20vw, 17rem); }
 .contact__inner { max-width: 760px; position: relative; z-index: 1; }
 .contact__inner .hero__ctas, .contact .eyebrow { justify-content: center; }
 .contact__email {
@@ -343,7 +353,6 @@ main:focus { outline: none; }
   word-break: break-word;
 }
 .contact__email:hover { color: var(--plum-700); }
-.contact__deco { position: absolute; left: -60px; bottom: -60px; opacity: 0.85; }
 
 /* ---------- Footer ---------- */
 .footer { background: var(--plum-900); color: var(--plum-100); padding: 2rem 0; }
@@ -401,7 +410,7 @@ main:focus { outline: none; }
 .parks, .notfound { text-align: center; }
 .parks .section__lede, .notfound .section__lede { max-width: 680px; margin-inline: auto; }
 .parks .hero__ctas { justify-content: center; }
-.parks__flower, .notfound .flower { margin: 0 auto 1.5rem; }
+.parks__flower, .notfound__flower { margin: 0 auto 1.5rem; }
 .parks .eyebrow { justify-content: center; }
 .passport {
   max-width: 860px; margin: 2.5rem auto 1rem; padding: 2rem;
@@ -418,6 +427,7 @@ main:focus { outline: none; }
 
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
+  .garden__item, .painted .petal { transform: none; }
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   .reveal { opacity: 1; transform: none; }
 }
