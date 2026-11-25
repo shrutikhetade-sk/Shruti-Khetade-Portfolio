@@ -28,6 +28,7 @@
   --yellow-800: #6b661a;
 
   --cream: #fffcf5; /* painted-ceramic white */
+  --name-ink: #801f63; /* average colour of the painted flower behind the photo; 9:1 on cream */
   --text: var(--plum-900);
   --text-muted: #6a4d63;
   --border: #e8dde4;
@@ -210,8 +211,7 @@ main:focus { outline: none; }
 }
 .hero__name { margin: 0; line-height: 0; }
 .hand-name { display: block; width: 100%; max-width: 560px; height: auto; overflow: visible; }
-.hand-name__first { fill: var(--plum-500); }
-.hand-name__last { fill: var(--plum-900); }
+.hand-name { fill: var(--name-ink); }
 .hero__flower { width: clamp(220px, 28vw, 360px); }
 
 .hero__copy { max-width: 640px; margin-top: clamp(1.5rem, 4vw, 3rem); }
