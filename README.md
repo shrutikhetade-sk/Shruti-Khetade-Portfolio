@@ -20,6 +20,7 @@ npm run build    # outputs to dist/
 | Case studies (order, summaries, stamps) | `src/data/projects.js` |
 | Experience, teaching, education, skills, contact links | `src/data/resume.js` |
 | Colors and styles | `src/styles.css` (palette at the top) |
+| Painted flowers & plants (Shruti's artwork) | `public/art/*.webp`, placed via `src/components/Art.jsx` |
 
 - **Headshot:** add `public/headshot.jpg`, then set `photo: '/headshot.jpg'` in `src/data/site.js`.
 - **Resume:** add `public/Shruti_Khetade_Resume.pdf`.

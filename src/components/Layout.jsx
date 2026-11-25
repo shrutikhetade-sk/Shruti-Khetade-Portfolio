@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
-import { PaintDefs, PaintedFlower, SiteBackdrop } from './Painted'
+import { Art, SiteBackdrop } from './Art'
 import { trackEvent, trackPage } from '../analytics'
 import { contact } from '../data/resume'
 
@@ -34,13 +34,12 @@ export default function Layout() {
 
   return (
     <>
-      <PaintDefs />
       <SiteBackdrop />
       <a href="#main" className="skip-link">Skip to content</a>
       <header className="nav">
         <div className="nav__inner">
           <Link to="/" className="nav__brand" aria-label="Shruti Khetade, home">
-            <PaintedFlower size={36} paint="sunset" seed={2} />
+            <Art name="orange-3" w={36} loading="eager" />
             <span>Shruti Khetade</span>
           </Link>
           <button

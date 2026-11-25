@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { Dabs, GardenBorder, PaintedFlower, PortraitFlower } from '../components/Painted'
+import { Art, GardenBorder, PortraitFlower, Scatter } from '../components/Art'
 import Stamp from '../components/Stamp'
 import ProjectIcon from '../components/ProjectIcon'
 import Reveal from '../components/Reveal'
@@ -11,16 +11,14 @@ import { trackEvent } from '../analytics'
 function Hero() {
   return (
     <section className="hero" aria-labelledby="hero-name">
-      {/* scattered painted blooms and paint dabs, like the mug */}
-      <PaintedFlower className="hero__deco hero__deco--1" size={110} paint="plum" seed={5} rotate={-20} />
-      <PaintedFlower className="hero__deco hero__deco--2" size={80} paint="coral" seed={8} rotate={30} />
-      <PaintedFlower className="hero__deco hero__deco--3" size={70} paint="sky" petals={4} seed={12} />
-      <Dabs
-        className="hero__dabs"
+      {/* Shruti's own painted flowers and petals */}
+      <Scatter
+        className="hero__scatter"
         items={[
-          [2, 3, 30, '#C987B9', 'dab'], [44, 3, 18, '#DBD56E', 'dot'], [64, 9, 26, '#EE6352', 'dab'],
-          [66, 15, 20, '#D24E3F', 'dab'], [92, 38, 20, '#EE6352', 'dot'], [74, 56, 32, '#F7A76A', 'dab'],
-          [66, 50, 20, '#DBD56E', 'dot'], [84, 4, 18, '#DBD56E', 'dot'], [86, 62, 28, '#9C528B', 'dab'],
+          ['magenta-star', -2, 2, 120, -18], ['bud-dark', 44, 2, 64, 10], ['petal-pink-1', 63, 8, 34],
+          ['petal-pink-3', 67, 14, 22], ['orange-3', 90, 36, 96, 15], ['petal-pink-2', 72, 54, 44, -10],
+          ['petal-pink-5', 65, 49, 24], ['bud-plum', 84, 2, 58, -12], ['dab-plum', 86, 60, 38],
+          ['petal-pink-4', 57, 22, 18, 20],
         ]}
       />
       <GardenBorder className="hero__garden" variant={1} />
@@ -30,7 +28,6 @@ function Hero() {
           <span className="hero__first">{site.firstName}</span>
           <span className="hero__flower">
             <PortraitFlower
-              size={340}
               photo={site.photo}
               initials="SK"
               label={site.photo ? 'Headshot of Shruti Khetade' : undefined}
@@ -107,8 +104,9 @@ function About() {
     <section id="about" className="section section--tint" aria-labelledby="about-title">
       <div className="container about">
         <Reveal className="about__art" aria-hidden="true">
-          <PaintedFlower size={240} paint="sunset" seed={21} rotate={10} />
-          <PaintedFlower className="about__small" size={120} paint="plum" seed={22} rotate={-25} />
+          <Art name="orange-4" w={240} className="about__big" />
+          <Art name="magenta-star" w={130} className="about__small" />
+          <Art name="petal-pink-2" w={40} className="about__petal" />
         </Reveal>
         <Reveal className="about__text" delay={100}>
           <p className="eyebrow">About me</p>
