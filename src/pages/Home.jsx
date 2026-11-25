@@ -17,7 +17,7 @@ function Hero() {
         items={[
           ['magenta-star', -2, 2, 120, -18], ['bud-dark', 44, 2, 64, 10], ['petal-pink-1', 63, 8, 34],
           ['petal-pink-3', 67, 14, 22], ['orange-3', 90, 36, 96, 15], ['petal-pink-2', 72, 54, 44, -10],
-          ['petal-pink-5', 65, 49, 24], ['bud-plum', 84, 2, 58, -12], ['dab-plum', 86, 60, 38],
+          ['petal-pink-5', 65, 49, 24], ['petal-pink-3', 86, 4, 26], ['dab-plum', 86, 60, 38],
           ['petal-pink-4', 57, 22, 18, 20],
         ]}
       />

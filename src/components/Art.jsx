@@ -25,7 +25,7 @@ export function PortraitFlower({ photo = null, initials = 'SK', label }) {
   const [ok, setOk] = useState(Boolean(photo))
   return (
     <div className="portrait" role={label ? 'img' : undefined} aria-label={label}>
-      <Art name="magenta-big" className="portrait__petals" loading="eager" />
+      <Art name="plum-petals" className="portrait__petals" loading="eager" />
       <Art name="orange-1" className="portrait__accent portrait__accent--a" loading="eager" />
       <Art name="pink-flower" className="portrait__accent portrait__accent--b" loading="eager" />
       <div className="portrait__center">

@@ -181,7 +181,7 @@ main:focus { outline: none; }
 .portrait__accent--a { width: 34%; left: -8%; bottom: -2%; rotate: -14deg; animation-delay: 0.25s; }
 .portrait__accent--b { width: 22%; right: -2%; top: 2%; animation-delay: 0.4s; }
 .portrait__center {
-  position: absolute; left: 50%; top: 50%; width: 40%; aspect-ratio: 1; translate: -51% -52%;
+  position: absolute; left: 50%; top: 50%; width: 40%; aspect-ratio: 1; translate: -50% -50%;
   border-radius: 50%; overflow: hidden; background: #fff8e6;
   border: 6px solid var(--yellow-500); display: grid; place-items: center;
   box-shadow: 0 6px 18px rgb(59 30 53 / 0.25);
