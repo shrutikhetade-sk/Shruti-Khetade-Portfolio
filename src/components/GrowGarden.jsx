@@ -48,10 +48,11 @@ export default function GrowGarden() {
 
   // geometry, all derived from the garden's size
   const { w: width, h: height } = size
-  const canW = Math.round(Math.min(130, Math.max(92, height * 0.44)))
-  const canH = (canW * SPOUT.h) / SPOUT.w
+  const canH = Math.round(Math.min(84, Math.max(46, height * 0.62)))
+  const canW = (canH * SPOUT.w) / SPOUT.h
+  const canTop = -Math.round(canH * 0.72) // the can hovers at the top edge of the bed
   const spoutOff = (SPOUT.x / SPOUT.w) * canW
-  const plantMax = Math.max(80, height - canH - 26) // full-flower height
+  const plantMax = Math.max(40, height - 2) // full-flower height fills the bed
   const PAD = spoutOff - 8
   const plantX = (i) => PAD + ((i + 0.5) / count) * (width - PAD)
   const nearest = (x) => Math.max(0, Math.min(count - 1, Math.round(((x - PAD) / (width - PAD)) * count - 0.5)))
@@ -72,15 +73,15 @@ export default function GrowGarden() {
       const per = 1
       for (let k = 0; k < per; k++) {
         const x = PAD - 20 + ((i + (k + 0.5) / per - 0.5) / count) * (width - PAD) + (rnd() - 0.5) * 18
-        back.push({ name: STEMS[Math.floor(rnd() * STEMS.length)], x, h: plantMax * (0.38 + rnd() * 0.32), rot: (rnd() - 0.5) * 14, flip: rnd() > 0.5 })
+        back.push({ name: STEMS[Math.floor(rnd() * STEMS.length)], x, h: plantMax * (0.55 + rnd() * 0.35), rot: (rnd() - 0.5) * 14, flip: rnd() > 0.5 })
       }
     }
     const front = []
-    const n = Math.max(10, Math.round(span / 36))
+    const n = Math.max(12, Math.round(span / 30))
     for (let k = 0; k < n; k++) {
       const x = PAD - 30 + (k / (n - 1)) * span + (rnd() - 0.5) * 14
       const name = GRASS[Math.floor(rnd() * GRASS.length)]
-      front.push({ name, x, h: (name === 'grass-bush' ? 11 : 16) + rnd() * Math.min(14, plantMax * 0.12), flip: rnd() > 0.5, tone: GREENS[Math.floor(rnd() * GREENS.length)] })
+      front.push({ name, x, h: plantMax * (name === 'grass-bush' ? 0.16 : 0.24) + rnd() * plantMax * 0.14, flip: rnd() > 0.5, tone: GREENS[Math.floor(rnd() * GREENS.length)] })
     }
     return { back, front }
   }, [width, count, plantMax, PAD])
@@ -187,14 +188,14 @@ export default function GrowGarden() {
   }
 
   const pourIndex = dragX != null ? nearest(dragX) : Math.min(target, count - 1)
-  const dropTop = canH * (SPOUT.y / SPOUT.h) + 12
+  const dropTop = canTop + canH * (SPOUT.y / SPOUT.h) + 8
   const fall = Math.max(30, height - plantH(pourIndex) - dropTop)
 
   return (
     <div className="grow" ref={box}>
       <div
         className={`grow__can ${pouring ? 'is-pouring' : ''} ${dragX != null ? 'is-dragging' : ''}`}
-        style={{ left: canLeft, width: canW }}
+        style={{ left: canLeft, width: canW, top: canTop }}
       >
         {allGrown ? (
           <div className={`grow__tip grow__tip--done ${bubbleRight ? 'is-right' : 'is-left'}`} id="grow-tip">

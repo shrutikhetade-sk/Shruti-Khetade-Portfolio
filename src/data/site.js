@@ -11,5 +11,6 @@ export const site = {
   // GoatCounter analytics (free, cookie-free). Create a site at goatcounter.com and put its
   // code here, e.g. 'shrutikhetade' for https://shrutikhetade.goatcounter.com. Empty = off.
   goatcounter: '',
+  availabilityShort: 'Open to full-time UX roles · June 2027',
   availability: 'Open to full-time UX design, research & engineering roles from June 2027',
 }

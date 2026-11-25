@@ -32,12 +32,14 @@ function Hero() {
           <div className="hero__copy">
             <p className="hero__headline">{site.headline}</p>
             <p className="hero__intro">{site.intro}</p>
-            <p className="pill pill--green">
-              <span className="pill__dot" aria-hidden="true" /> {site.availability}
-            </p>
             <div className="hero__ctas">
               <Link to="/#work" className="btn btn--primary">See my work ↓</Link>
               <Link to="/parks" className="btn btn--ghost">Explore in Park Mode ⛰</Link>
+              <p className="pill pill--green">
+                <span className="pill__dot" aria-hidden="true" />
+                <span className="pill__long">{site.availability}</span>
+                <span className="pill__short" aria-hidden="true">{site.availabilityShort}</span>
+              </p>
             </div>
           </div>
         </div>
