@@ -1,5 +1,6 @@
+import { useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { Art, GardenBorder, NameBouquet, PortraitFlower } from '../components/Art'
+import { Art, GardenBorder, HeroScatter, NameBouquet, PortraitFlower } from '../components/Art'
 import Stamp from '../components/Stamp'
 import ProjectIcon from '../components/ProjectIcon'
 import Reveal from '../components/Reveal'
@@ -11,8 +12,10 @@ import GrowGarden from '../components/GrowGarden'
 import { trackEvent } from '../analytics'
 
 function Hero() {
+  const heroRef = useRef(null)
   return (
-    <section className="hero" aria-labelledby="hero-name">
+    <section className="hero" aria-labelledby="hero-name" ref={heroRef}>
+      <HeroScatter heroRef={heroRef} />
       <div className="hero__inner">
         <div className="hero__top">
           <div className="hero__name-wrap">
