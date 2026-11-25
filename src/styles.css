@@ -179,7 +179,7 @@ main:focus { outline: none; }
 .portrait { position: relative; width: 100%; aspect-ratio: 1; }
 .portrait__petals { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; animation: sway 9s ease-in-out infinite, bloom 1s var(--ease) both; }
 .portrait__accent { position: absolute; animation: bloom 1s var(--ease) both; }
-.portrait__accent--a { width: 34%; left: -8%; bottom: -2%; rotate: -14deg; animation-delay: 0.25s; }
+.portrait__accent--a { width: 30%; left: -16%; bottom: 22%; rotate: -14deg; animation-delay: 0.25s; }
 .portrait__accent--b { width: 22%; right: -2%; top: 2%; animation-delay: 0.4s; }
 .portrait__center {
   position: absolute; left: 50%; top: 50%; width: 40%; aspect-ratio: 1; translate: -50% -50%;
@@ -197,40 +197,61 @@ main:focus { outline: none; }
 .garden__item { position: absolute; bottom: -4px; translate: -50% 0; transform-origin: bottom center; animation: grow 1.2s var(--ease) both; animation-delay: var(--d, 0ms); }
 .garden__item.flip { scale: -1 1; }
 
-/* ---------- Hero ---------- */
+/* ---------- Hero ----------
+   Laptop, desktop and tablet: name, photo, copy, buttons AND the watering garden all fit
+   in the first screen. Sizes are derived from the viewport height (--avail). */
 .hero {
+  --nav-h: 71px;
+  --garden-h: clamp(190px, 27svh, 270px);
+  --avail: calc(100svh - var(--nav-h) - var(--garden-h) - 72px);   /* height left for the top band */
   position: relative; overflow: hidden; background: var(--cream); /* hides the faint site backdrop here */
-  padding: clamp(2.5rem, 6vw, 5rem) 0 300px;
+  padding: clamp(1.75rem, 4.5svh, 3rem) 0 0; /* room for the petals above the name */
+  min-height: calc(100svh - var(--nav-h));
+  display: flex;
 }
-.hero__inner { position: relative; width: min(1200px, 100% - 3rem); margin-inline: auto; z-index: 2; }
-.hero__garden { height: 280px; }
-/* Name and portrait sit in separate columns so no flower ever overlaps the name */
+.hero__inner {
+  position: relative; z-index: 2; width: min(1240px, 100% - 3rem); margin-inline: auto;
+  display: flex; flex-direction: column;
+}
 .hero__top {
-  display: grid; grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center; gap: clamp(3rem, 6vw, 6rem);
+  display: grid; grid-template-columns: auto minmax(0, 1fr);
+  align-items: center; gap: clamp(2rem, 5vw, 5rem);
+  flex: 1; align-content: center; /* on tall screens, centre the band above the garden */
 }
 .hero__name { margin: 0; line-height: 0; }
-.hero__name-wrap { position: relative; max-width: 560px; }
+/* name is ~1.1x as wide as tall; bouquet petals overhang a little, so size by --avail */
+.hero__name-wrap { position: relative; width: min(600px, 46vw, calc(var(--avail) * 0.98)); }
 .bouquet { position: absolute; inset: 0; pointer-events: none; }
 .bouquet__item { position: absolute; height: auto; translate: -50% -50%; animation: bloom 0.9s var(--ease) both; animation-delay: var(--d, 0ms); }
-.hand-name { display: block; width: 100%; max-width: 560px; height: auto; overflow: visible; }
-.hand-name { fill: var(--name-ink); }
-.hero__flower { width: clamp(220px, 28vw, 360px); }
+.hand-name { display: block; width: 100%; height: auto; overflow: visible; }
 
-.hero__copy { max-width: 640px; margin-top: clamp(1.5rem, 4vw, 3rem); }
-.hero__headline { font-family: var(--font-display); font-size: clamp(1.4rem, 2.6vw, 2rem); line-height: 1.25; font-weight: 500; }
+.hero__side { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+.hero__flower { width: clamp(140px, calc(var(--avail) - 260px), 290px); align-self: center; margin-bottom: 0.5rem; }
+.hero__copy { max-width: 540px; position: relative; }
+.hero__headline { font-family: var(--font-display); font-size: clamp(1.15rem, 1.75vw, 1.6rem); line-height: 1.25; font-weight: 500; margin-bottom: 0.5em; }
 .hero__headline::first-line { background: linear-gradient(transparent 62%, var(--yellow-500) 62%); }
-.hero__intro { font-size: 1.15rem; color: var(--text-muted); }
-.hero__ctas { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.5rem; }
-.hero__inner .hero__copy { position: relative; }
+.hero__intro { font-size: 1rem; color: var(--text-muted); margin-bottom: 0.7em; }
+.hero .pill { font-size: 0.85rem; padding: 0.35rem 0.85rem; margin-bottom: 0; }
+.hero__ctas { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 0.9rem; }
+.hero .hero__ctas .btn { padding: 0.65rem 1.15rem; font-size: 0.95rem; }
 
+.hero .grow { height: var(--garden-h); margin-top: auto; flex: none; }
+
+/* portrait tablets: the side column is narrow, so copy wraps more; give it room */
+@media (min-width: 701px) and (max-width: 900px) {
+  .hero__flower { width: clamp(130px, calc(var(--avail) - 360px), 230px); }
+  .hero__headline { font-size: 1.15rem; }
+}
+
+/* phones: stack and scroll naturally */
 @media (max-width: 700px) {
-  .hero__top { grid-template-columns: 1fr; gap: 1.5rem; }
-  .hero__flower { width: 220px; order: -1; margin-left: 8%; }
-  .hand-name, .hero__name-wrap { max-width: 340px; }
-  .garden { height: 230px; transform: scale(0.75); transform-origin: bottom left; width: 134%; }
-  .hero { padding-bottom: 250px; }
-  .hero__scatter { display: none; }
+  .hero { min-height: 0; padding-top: 1.25rem; --garden-h: 320px; }
+  .hero__top { grid-template-columns: 1fr; gap: 1.25rem; }
+  .hero__name-wrap { width: min(340px, 100%); }
+  .hero__flower { width: 210px; align-self: flex-start; margin-left: 8%; }
+  .hero__side { display: contents; }
+  .hero__flower { order: -1; }
+  .hero .grow { margin-top: 1.5rem; }
 }
 
 /* ---------- Sections ---------- */
@@ -346,7 +367,8 @@ main:focus { outline: none; }
 .skills__group--coral .chips li { background: var(--coral-100); }
 
 /* ---------- Contact ---------- */
-.contact { overflow: hidden; text-align: center; padding-bottom: 0; }
+.contact { overflow: hidden; text-align: center; padding-bottom: 170px; }
+.contact__garden { transform: scale(0.55); transform-origin: bottom left; width: 182%; }
 .contact__inner { max-width: 760px; position: relative; z-index: 1; }
 .contact__inner .hero__ctas, .contact .eyebrow { justify-content: center; }
 .contact__email {
@@ -359,16 +381,15 @@ main:focus { outline: none; }
 .contact__email:hover { color: var(--plum-700); }
 
 /* ---------- Grow your own flowers ---------- */
-.contact__grow { margin-top: 5.5rem; }
-.grow { position: relative; height: 360px; text-align: left; touch-action: pan-y; }
+.grow { position: relative; height: 300px; text-align: left; touch-action: pan-y; }
 .grow__bed { list-style: none; margin: 0; padding: 0; }
 .grow__slot { position: absolute; bottom: 0; translate: -50% 0; }
 .grow__plant { display: block; padding: 0; border: 0; background: none; cursor: pointer; }
 .grow__plant:focus-visible { outline-offset: 6px; }
-.grow__art { height: auto; transform-origin: bottom center; transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1); }
-.grow__art.flip { scale: -1 1; }
+.grow__art { width: auto; transform-origin: bottom center; transition: height 0.8s cubic-bezier(0.34, 1.56, 0.64, 1); animation: bloom 0.6s var(--ease) both; }
+.grow__art.flip { transform: scaleX(-1); }
 .grow__art.is-bloomed { animation: sway 5s ease-in-out infinite; }
-.grow__can { position: absolute; top: 60px; z-index: 3; transition: left 0.6s var(--ease); }
+.grow__can { position: absolute; top: 0; z-index: 3; transition: left 0.6s var(--ease); }
 .grow__can.is-dragging { transition: none; }
 .grow__can-btn {
   display: block; width: 100%; padding: 0; border: 0; background: none; cursor: grab; touch-action: none;
@@ -378,18 +399,21 @@ main:focus { outline: none; }
 .grow__can.is-pouring .grow__can-btn { transform: rotate(18deg); }
 .grow__can-art { width: 100%; height: auto; display: block; filter: drop-shadow(0 6px 8px rgb(59 30 53 / 0.18)); }
 .grow__tip {
-  position: absolute; bottom: calc(100% + 12px); left: 30%; translate: -50% 0; margin: 0;
-  width: max-content; max-width: 270px; padding: 0.55rem 0.9rem; border-radius: 16px;
+  position: absolute; top: 4%; margin: 0;
+  width: max-content; max-width: 230px; padding: 0.5rem 0.85rem; border-radius: 16px;
   background: #fff; border: 2px solid var(--plum-500); box-shadow: var(--shadow);
-  font-size: 0.85rem; line-height: 1.3; text-align: center; color: var(--text-muted);
+  font-size: 0.82rem; line-height: 1.3; text-align: left; color: var(--text-muted);
   animation: tip-bob 3s ease-in-out infinite; pointer-events: none;
 }
-.grow__tip strong { display: block; font-family: var(--font-display); font-size: 1.05rem; color: var(--plum-900); }
+.grow__tip.is-right { left: calc(100% + 14px); }
+.grow__tip.is-left { right: calc(100% + 14px); }
+.grow__tip strong { display: block; font-family: var(--font-display); font-size: 1.02rem; color: var(--plum-900); }
 .grow__tip::after {
-  content: ''; position: absolute; left: 50%; bottom: -9px; width: 14px; height: 14px; translate: -50% 0; rotate: 45deg;
-  background: #fff; border-right: 2px solid var(--plum-500); border-bottom: 2px solid var(--plum-500);
+  content: ''; position: absolute; top: 22px; width: 13px; height: 13px; rotate: 45deg; background: #fff;
 }
-@keyframes tip-bob { 0%, 100% { translate: -50% 0; } 50% { translate: -50% -4px; } }
+.grow__tip.is-right::after { left: -8.5px; border-left: 2px solid var(--plum-500); border-bottom: 2px solid var(--plum-500); }
+.grow__tip.is-left::after { right: -8.5px; border-right: 2px solid var(--plum-500); border-top: 2px solid var(--plum-500); }
+@keyframes tip-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
 .grow__drops { position: absolute; width: 0; z-index: 2; pointer-events: none; }
 .grow__drops span {
   position: absolute; left: var(--x); top: 0; width: 7px; height: 11px;
@@ -397,15 +421,15 @@ main:focus { outline: none; }
   animation: drop 0.7s ease-in infinite; animation-delay: calc(var(--k) * 80ms); opacity: 0;
 }
 @keyframes drop { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: 0.95; } 100% { transform: translateY(var(--fall, 160px)); opacity: 0.2; } }
-.grow__tip--done { pointer-events: auto; border-color: var(--green-500); }
+.grow__tip--done { pointer-events: auto; border-color: var(--green-500); animation: none; } /* keep still: it holds a button */
 .grow__tip--done span { display: block; }
-.grow__tip--done::after { border-color: var(--green-500); }
+.grow__tip--done::after { border-color: var(--green-500) !important; }
 .grow__replant {
   display: inline-block; margin-top: 0.4rem; padding: 0.3rem 0.9rem; border-radius: 999px; cursor: pointer;
   border: 2px solid var(--plum-500); background: #fff; color: var(--plum-700); font: inherit; font-weight: 700;
 }
 .grow__replant:hover { background: var(--plum-100); }
-@media (max-width: 520px) { .grow { height: 340px; } .grow__tip { max-width: 180px; left: 40%; } }
+@media (max-width: 520px) { .grow__tip { max-width: 170px; } }
 
 /* ---------- Footer ---------- */
 .footer { background: var(--plum-900); color: var(--plum-100); padding: 2rem 0; }

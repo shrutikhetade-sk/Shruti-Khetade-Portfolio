@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { Art, GardenBorder, NameBouquet, PortraitFlower, Scatter } from '../components/Art'
+import { Art, GardenBorder, NameBouquet, PortraitFlower } from '../components/Art'
 import Stamp from '../components/Stamp'
 import ProjectIcon from '../components/ProjectIcon'
 import Reveal from '../components/Reveal'
@@ -13,16 +13,6 @@ import { trackEvent } from '../analytics'
 function Hero() {
   return (
     <section className="hero" aria-labelledby="hero-name">
-      {/* Shruti's own painted flowers and petals */}
-      <Scatter
-        className="hero__scatter"
-        items={[
-          ['bud-dark', 93, 3, 56, 10], ['petal-pink-1', 76, 3, 30], ['orange-3', 92, 40, 90, 15],
-          ['petal-pink-2', 74, 56, 42, -10], ['petal-pink-5', 71, 66, 22], ['dab-plum', 88, 62, 36],
-        ]}
-      />
-      <GardenBorder className="hero__garden" variant={1} />
-
       <div className="hero__inner">
         <div className="hero__top">
           <div className="hero__name-wrap">
@@ -32,25 +22,29 @@ function Hero() {
             </h1>
             <NameBouquet />
           </div>
-          <div className="hero__flower">
-            <PortraitFlower
-              photo={site.photo}
-              initials="SK"
-              label={site.photo ? 'Headshot of Shruti Khetade' : undefined}
-            />
+          <div className="hero__side">
+            <div className="hero__flower">
+              <PortraitFlower
+                photo={site.photo}
+                initials="SK"
+                label={site.photo ? 'Headshot of Shruti Khetade' : undefined}
+              />
+            </div>
+            <div className="hero__copy">
+              <p className="hero__headline">{site.headline}</p>
+              <p className="hero__intro">{site.intro}</p>
+              <p className="pill pill--green">
+                <span className="pill__dot" aria-hidden="true" /> {site.availability}
+              </p>
+              <div className="hero__ctas">
+                <Link to="/#work" className="btn btn--primary">See my work ↓</Link>
+                <Link to="/parks" className="btn btn--ghost">Explore in Park Mode ⛰</Link>
+              </div>
+            </div>
           </div>
         </div>
-        <div className="hero__copy">
-          <p className="hero__headline">{site.headline}</p>
-          <p className="hero__intro">{site.intro}</p>
-          <p className="pill pill--green">
-            <span className="pill__dot" aria-hidden="true" /> {site.availability}
-          </p>
-          <div className="hero__ctas">
-            <Link to="/#work" className="btn btn--primary">See my work ↓</Link>
-            <Link to="/parks" className="btn btn--ghost">Explore in Park Mode ⛰</Link>
-          </div>
-        </div>
+        {/* "Grow your own flowers": visitors water the painted plants */}
+        <GrowGarden />
       </div>
     </section>
   )
@@ -216,9 +210,7 @@ function Contact() {
           <a className="btn btn--ghost" href={contact.github} target="_blank" rel="noreferrer">GitHub ↗</a>
         </div>
       </Reveal>
-      <div className="container contact__grow">
-        <GrowGarden />
-      </div>
+      <GardenBorder className="contact__garden" variant={2} />
     </section>
   )
 }
