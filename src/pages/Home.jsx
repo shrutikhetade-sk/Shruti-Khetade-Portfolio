@@ -6,6 +6,7 @@ import Reveal from '../components/Reveal'
 import { projects } from '../data/projects'
 import { contact, education, experience, skills, teaching } from '../data/resume'
 import { site } from '../data/site'
+import HandName from '../components/HandName'
 import { trackEvent } from '../analytics'
 
 function Hero() {
@@ -15,26 +16,26 @@ function Hero() {
       <Scatter
         className="hero__scatter"
         items={[
-          ['magenta-star', -2, 2, 120, -18], ['bud-dark', 44, 2, 64, 10], ['petal-pink-1', 63, 8, 34],
-          ['petal-pink-3', 67, 14, 22], ['orange-3', 90, 36, 96, 15], ['petal-pink-2', 72, 54, 44, -10],
-          ['petal-pink-5', 65, 49, 24], ['petal-pink-3', 86, 4, 26], ['dab-plum', 86, 60, 38],
-          ['petal-pink-4', 57, 22, 18, 20],
+          ['bud-dark', 93, 3, 56, 10], ['petal-pink-1', 76, 3, 30], ['orange-3', 92, 40, 90, 15],
+          ['petal-pink-2', 74, 56, 42, -10], ['petal-pink-5', 71, 66, 22], ['dab-plum', 88, 62, 36],
         ]}
       />
       <GardenBorder className="hero__garden" variant={1} />
 
       <div className="hero__inner">
-        <h1 id="hero-name" className="hero__name">
-          <span className="hero__first">{site.firstName}</span>
-          <span className="hero__flower">
+        <div className="hero__top">
+          <h1 id="hero-name" className="hero__name">
+            <span className="sr-only">{site.name}</span>
+            <HandName />
+          </h1>
+          <div className="hero__flower">
             <PortraitFlower
               photo={site.photo}
               initials="SK"
               label={site.photo ? 'Headshot of Shruti Khetade' : undefined}
             />
-          </span>
-          <span className="hero__last">{site.lastName}</span>
-        </h1>
+          </div>
+        </div>
         <div className="hero__copy">
           <p className="hero__headline">{site.headline}</p>
           <p className="hero__intro">{site.intro}</p>

@@ -198,24 +198,21 @@ main:focus { outline: none; }
 
 /* ---------- Hero ---------- */
 .hero {
-  position: relative; overflow: hidden;
+  position: relative; overflow: hidden; background: var(--cream); /* hides the faint site backdrop here */
   padding: clamp(2.5rem, 6vw, 5rem) 0 300px;
 }
 .hero__inner { position: relative; width: min(1200px, 100% - 3rem); margin-inline: auto; z-index: 2; }
 .hero__garden { height: 280px; }
-.hero__name {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  grid-template-areas: 'first flower' 'last flower';
-  align-items: center;
-  margin: 0;
-  font-size: clamp(4rem, 14vw, 12.5rem);
-  font-weight: 700; letter-spacing: -0.04em; line-height: 0.88;
-  font-variation-settings: 'SOFT' 100, 'WONK' 1;
+/* Name and portrait sit in separate columns so no flower ever overlaps the name */
+.hero__top {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center; gap: clamp(3rem, 6vw, 6rem);
 }
-.hero__first { grid-area: first; color: var(--plum-500); }
-.hero__last { grid-area: last; color: var(--plum-900); padding-left: clamp(1rem, 8vw, 7rem); }
-.hero__flower { grid-area: flower; width: clamp(200px, 30vw, 380px); }
+.hero__name { margin: 0; line-height: 0; }
+.hand-name { display: block; width: 100%; max-width: 560px; height: auto; overflow: visible; }
+.hand-name__first { fill: var(--plum-500); }
+.hand-name__last { fill: var(--plum-900); }
+.hero__flower { width: clamp(220px, 28vw, 360px); }
 
 .hero__copy { max-width: 640px; margin-top: clamp(1.5rem, 4vw, 3rem); }
 .hero__headline { font-family: var(--font-display); font-size: clamp(1.4rem, 2.6vw, 2rem); line-height: 1.25; font-weight: 500; }
@@ -225,11 +222,9 @@ main:focus { outline: none; }
 .hero__inner .hero__copy { position: relative; }
 
 @media (max-width: 700px) {
-  .hero__name { grid-template-columns: 1fr; grid-template-areas: 'flower' 'first' 'last'; text-align: left; }
-  .hero__flower { width: 200px; margin-bottom: 1rem; }
-  .hero__last { padding-left: 0; }
-
-  .hero__flower { width: 230px; }
+  .hero__top { grid-template-columns: 1fr; gap: 1.5rem; }
+  .hero__flower { width: 220px; order: -1; margin-left: 8%; }
+  .hand-name { max-width: 340px; }
   .garden { height: 230px; transform: scale(0.75); transform-origin: bottom left; width: 134%; }
   .hero { padding-bottom: 250px; }
   .hero__scatter { display: none; }
