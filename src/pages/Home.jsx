@@ -22,24 +22,22 @@ function Hero() {
             </h1>
             <NameBouquet />
           </div>
-          <div className="hero__side">
-            <div className="hero__flower">
-              <PortraitFlower
-                photo={site.photo}
-                initials="SK"
-                label={site.photo ? 'Headshot of Shruti Khetade' : undefined}
-              />
-            </div>
-            <div className="hero__copy">
-              <p className="hero__headline">{site.headline}</p>
-              <p className="hero__intro">{site.intro}</p>
-              <p className="pill pill--green">
-                <span className="pill__dot" aria-hidden="true" /> {site.availability}
-              </p>
-              <div className="hero__ctas">
-                <Link to="/#work" className="btn btn--primary">See my work ↓</Link>
-                <Link to="/parks" className="btn btn--ghost">Explore in Park Mode ⛰</Link>
-              </div>
+          <div className="hero__flower">
+            <PortraitFlower
+              photo={site.photo}
+              initials="SK"
+              label={site.photo ? 'Headshot of Shruti Khetade' : undefined}
+            />
+          </div>
+          <div className="hero__copy">
+            <p className="hero__headline">{site.headline}</p>
+            <p className="hero__intro">{site.intro}</p>
+            <p className="pill pill--green">
+              <span className="pill__dot" aria-hidden="true" /> {site.availability}
+            </p>
+            <div className="hero__ctas">
+              <Link to="/#work" className="btn btn--primary">See my work ↓</Link>
+              <Link to="/parks" className="btn btn--ghost">Explore in Park Mode ⛰</Link>
             </div>
           </div>
         </div>

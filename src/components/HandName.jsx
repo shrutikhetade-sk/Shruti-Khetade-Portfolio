@@ -1,6 +1,6 @@
 // Shruti's hand-lettered name, traced from her drawing into smooth vector paths.
 // Letters evened out (d and last e resized), top 't' matches the bottom 't', crisp heart on the i.
-// Filled with a watercolor wash of her purple #9C528B and pink #EE6352 (both >= 3:1 on cream for large text).
+// Filled with the painted texture of her purple flower (top left of her artwork); 99% of it is >= 6:1 on cream.
 import { useId } from 'react'
 
 export const NAME_VIEWBOX = '0 0 599 540'
@@ -8,21 +8,10 @@ export const NAME_PATH = 'M264.0,532.6C241.1,530.2 220.2,520.5 197.6,501.5C180.9
 export const HEART_PATH = 'M421.5,84.9C410.2,76.8 400.0,68.6 401.0,58.3C402.1,48.1 414.3,45.0 421.5,54.2C428.7,45.0 440.9,48.1 442.0,58.3C443.0,68.6 432.8,76.8 421.5,84.9Z'
 
 // soft colour washes: [cx, cy, radius, colour] in the name's own coordinates
-const P = '#9C528B'  // Shruti's purple
-const C = '#EE6352'  // Shruti's pink (coral)
-const D = '#7A3D6C'  // deeper shade of the purple, for depth
-const WASHES = [
-  [55, 85, 95, C], [40, 165, 60, P], [178, 105, 62, D], [250, 145, 58, C], [312, 150, 52, P],
-  [358, 55, 72, C], [372, 150, 42, D], [428, 68, 42, C], [432, 150, 36, P],
-  [60, 330, 92, D], [105, 455, 82, C], [235, 500, 92, P], [160, 295, 62, C], [205, 352, 52, P],
-  [282, 362, 36, C], [322, 300, 62, D], [402, 372, 52, C], [470, 300, 72, P], [462, 385, 52, C],
-  [565, 360, 52, P], [572, 405, 40, C],
-]
-
-
 export default function HandName({ className = '' }) {
   const id = useId().replace(/:/g, '')
   const [, , W, H] = NAME_VIEWBOX.split(' ').map(Number)
+  const BASE = import.meta.env.BASE_URL
   return (
     <svg viewBox={NAME_VIEWBOX} className={`hand-name ${className}`} aria-hidden="true" focusable="false">
       <defs>
@@ -30,32 +19,12 @@ export default function HandName({ className = '' }) {
           <path d={NAME_PATH} clipRule="evenodd" />
           <path d={HEART_PATH} />
         </clipPath>
-        {WASHES.map(([, , , c], i) => (
-          <radialGradient key={i} id={`w${id}${i}`}>
-            <stop offset="0" stopColor={c} stopOpacity="1" />
-            <stop offset="0.55" stopColor={c} stopOpacity="0.85" />
-            <stop offset="1" stopColor={c} stopOpacity="0" />
-          </radialGradient>
-        ))}
-        {/* blooms: warp the washes so the colour edges look like pigment spreading */}
-        <filter id={`bloom${id}`} x="-20%" y="-20%" width="140%" height="140%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="3" seed="8" result="n" />
-          <feDisplacementMap in="SourceGraphic" in2="n" scale="38" xChannelSelector="R" yChannelSelector="G" />
-        </filter>
-        {/* brush streaks, like the strokes inside her petals */}
-        <filter id={`streak${id}`} x="0" y="0" width="100%" height="100%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.006 0.09" numOctaves="2" seed="3" />
-          <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.4 -0.75" />
-        </filter>
       </defs>
       <g clipPath={`url(#clip${id})`}>
-        <rect width={W} height={H} fill={P} />
-        <g filter={`url(#bloom${id})`}>
-          {WASHES.map(([cx, cy, r], i) => (
-            <circle key={i} cx={cx} cy={cy} r={r} fill={`url(#w${id}${i})`} />
-          ))}
-        </g>
-        <rect width={W} height={H} filter={`url(#streak${id})`} opacity="0.22" />
+        {/* fallback colour while the texture loads: the flower's average colour */}
+        <rect width={W} height={H} fill="#7A1A5F" />
+        {/* the painted texture of the purple flower (top left of Shruti's artwork) */}
+        <image href={`${BASE}art/name-texture.webp`} x="0" y="0" width={W} height={H} preserveAspectRatio="xMidYMid slice" />
       </g>
     </svg>
   )

@@ -1,19 +1,25 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Art } from './Art'
 import WateringCan, { SPOUT } from './WateringCan'
 
 // "Grow your own flowers": painted flowers that visitors water with a watering can.
-// Each flower grows bud -> 3 petals -> full flower (images made from Shruti's own painting).
+// Each flower grows from a bud to a full flower (images made from Shruti's own painting).
 // Drag the can, tap it, tap a flower, or use the keyboard (arrows + Enter/Space).
 
 const COLORS = ['orange', 'pink', 'blue', 'purple', 'orange', 'blue', 'pink', 'purple', 'orange']
 const LABELS = { orange: 'orange flower', pink: 'pink flower', blue: 'blue flower', purple: 'purple flower' }
 const HEIGHTS = [1, 0.86, 0.95, 0.8, 0.9, 1, 0.84, 0.92, 0.88] // a little variety in the bed
-const STAGES = ['bud', 'three', 'full']
-const STAGE_NAMES = ['a bud', 'three petals', 'a full flower']
-const SCALE = [0.58, 0.8, 1] // the plant also gets taller as it grows
+const STAGES = ['bud', 'bud', 'full'] // small bud -> taller bud -> full flower
+const STAGE_NAMES = ['a small bud', 'a bigger bud', 'a full flower']
+const SCALE = [0.55, 0.78, 1] // the plant also gets taller as it grows
 const MAX = STAGES.length - 1
 const POUR_MS = 950
+
+// seeded random so the garden looks the same on every visit
+const rand = (seed) => () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646
+const STEMS = ['stem-dark', 'stem-long', 'stem-light']
+const GRASS = ['grass-tuft', 'grass-tuft', 'grass-tuft', 'grass-tuft', 'grass-tuft', 'grass-bush']
+const GREENS = ['', 'grass--deep', 'grass--light', '']
 
 const reduceMotion = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -55,6 +61,29 @@ export default function GrowGarden() {
   const plants = COLORS.slice(0, count)
   const allGrown = plants.every((_, i) => growth[i] >= MAX)
   const plantH = (i) => plantMax * HEIGHTS[i] * SCALE[growth[i]]
+
+  // a realistic bed: leafy stems behind the flowers, dense grass in front of their bases
+  const bed = useMemo(() => {
+    if (!width) return { back: [], front: [] }
+    const rnd = rand(7)
+    const span = width - PAD + 40
+    const back = []
+    for (let i = 0; i <= count; i++) {
+      const per = 1
+      for (let k = 0; k < per; k++) {
+        const x = PAD - 20 + ((i + (k + 0.5) / per - 0.5) / count) * (width - PAD) + (rnd() - 0.5) * 18
+        back.push({ name: STEMS[Math.floor(rnd() * STEMS.length)], x, h: plantMax * (0.38 + rnd() * 0.32), rot: (rnd() - 0.5) * 14, flip: rnd() > 0.5 })
+      }
+    }
+    const front = []
+    const n = Math.max(10, Math.round(span / 36))
+    for (let k = 0; k < n; k++) {
+      const x = PAD - 30 + (k / (n - 1)) * span + (rnd() - 0.5) * 14
+      const name = GRASS[Math.floor(rnd() * GRASS.length)]
+      front.push({ name, x, h: (name === 'grass-bush' ? 11 : 16) + rnd() * Math.min(14, plantMax * 0.12), flip: rnd() > 0.5, tone: GREENS[Math.floor(rnd() * GREENS.length)] })
+    }
+    return { back, front }
+  }, [width, count, plantMax, PAD])
 
   const grow = useCallback(
     (i) => {
@@ -148,7 +177,7 @@ export default function GrowGarden() {
   // preload every growth stage so swapping bud -> petals -> flower never flickers
   useEffect(() => {
     const base = import.meta.env.BASE_URL
-    for (const c of new Set(COLORS)) for (const st of STAGES) new Image().src = `${base}art/grow-${c}-${st}.webp`
+    for (const c of new Set(COLORS)) for (const st of new Set(STAGES)) new Image().src = `${base}art/grow-${c}-${st}.webp`
   }, [])
 
   const replant = () => {
@@ -203,12 +232,19 @@ export default function GrowGarden() {
         </div>
       )}
 
+      <div className="grow__layer grow__layer--back" aria-hidden="true">
+        {bed.back.map((b, k) => (
+          <Art key={k} name={b.name} h={b.h} loading="eager" className={`grow__stem ${b.flip ? 'flip' : ''}`}
+            style={{ left: b.x, rotate: `${b.rot}deg` }} />
+        ))}
+      </div>
+
       <ul className="grow__bed">
         {plants.map((c, i) => (
           <li key={i} className="grow__slot" style={{ left: plantX(i) }}>
             <button type="button" tabIndex={-1} className="grow__plant" onClick={() => pourOn(i)} aria-label={`Water the ${LABELS[c]}`}>
               <Art
-                key={growth[i]}
+                key={STAGES[growth[i]]}
                 name={`grow-${c}-${STAGES[growth[i]]}`}
                 h={plantH(i)}
                 loading="eager"
@@ -218,6 +254,12 @@ export default function GrowGarden() {
           </li>
         ))}
       </ul>
+
+      <div className="grow__layer grow__layer--front" aria-hidden="true">
+        {bed.front.map((g, k) => (
+          <Art key={k} name={g.name} h={g.h} loading="eager" className={`grow__grass ${g.tone} ${g.flip ? 'flip' : ''}`} style={{ left: g.x }} />
+        ))}
+      </div>
 
       <p className="sr-only" aria-live="polite">{message}</p>
     </div>

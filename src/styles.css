@@ -179,7 +179,7 @@ main:focus { outline: none; }
 .portrait { position: relative; width: 100%; aspect-ratio: 1; }
 .portrait__petals { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; animation: sway 9s ease-in-out infinite, bloom 1s var(--ease) both; }
 .portrait__accent { position: absolute; animation: bloom 1s var(--ease) both; }
-.portrait__accent--a { width: 30%; left: -16%; bottom: 22%; rotate: -14deg; animation-delay: 0.25s; }
+.portrait__accent--a { width: 26%; left: -3%; bottom: -3%; rotate: -14deg; animation-delay: 0.25s; }
 .portrait__accent--b { width: 22%; right: -2%; top: 2%; animation-delay: 0.4s; }
 .portrait__center {
   position: absolute; left: 50%; top: 50%; width: 40%; aspect-ratio: 1; translate: -50% -50%;
@@ -202,10 +202,10 @@ main:focus { outline: none; }
    in the first screen. Sizes are derived from the viewport height (--avail). */
 .hero {
   --nav-h: 71px;
-  --garden-h: clamp(190px, 27svh, 270px);
-  --avail: calc(100svh - var(--nav-h) - var(--garden-h) - 72px);   /* height left for the top band */
+  --garden-h: clamp(175px, 25svh, 260px);
+  --avail: calc(100svh - var(--nav-h) - var(--garden-h) - 58px);   /* height left for the top band */
   position: relative; overflow: hidden; background: var(--cream); /* hides the faint site backdrop here */
-  padding: clamp(1.75rem, 4.5svh, 3rem) 0 0; /* room for the petals above the name */
+  padding: clamp(1.4rem, 3.6svh, 2.6rem) 0 0; /* room for the petals above the name */
   min-height: calc(100svh - var(--nav-h));
   display: flex;
 }
@@ -214,33 +214,38 @@ main:focus { outline: none; }
   display: flex; flex-direction: column;
 }
 .hero__top {
-  display: grid; grid-template-columns: auto minmax(0, 1fr);
-  align-items: center; gap: clamp(2rem, 5vw, 5rem);
+  /* previous orientation: name with the copy under it on the left, photo flower on the right */
+  --copy-h: 182px;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: 'name flower' 'copy flower';
+  align-items: center; column-gap: clamp(2rem, 5vw, 5rem); row-gap: clamp(0.75rem, 2svh, 1.5rem);
   flex: 1; align-content: center; /* on tall screens, centre the band above the garden */
 }
+.hero__name-wrap { grid-area: name; }
+.hero__flower { grid-area: flower; }
+.hero__copy { grid-area: copy; }
 .hero__name { margin: 0; line-height: 0; }
 /* name is ~1.1x as wide as tall; bouquet petals overhang a little, so size by --avail */
-.hero__name-wrap { position: relative; width: min(600px, 46vw, calc(var(--avail) * 0.98)); }
+.hero__name-wrap { position: relative; width: min(600px, 50vw, calc((var(--avail) - var(--copy-h)) * 1.02)); }
 .bouquet { position: absolute; inset: 0; pointer-events: none; }
 .bouquet__item { position: absolute; height: auto; translate: -50% -50%; animation: bloom 0.9s var(--ease) both; animation-delay: var(--d, 0ms); }
 .hand-name { display: block; width: 100%; height: auto; overflow: visible; }
 
-.hero__side { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
-.hero__flower { width: clamp(140px, calc(var(--avail) - 260px), 290px); align-self: center; margin-bottom: 0.5rem; }
-.hero__copy { max-width: 540px; position: relative; }
-.hero__headline { font-family: var(--font-display); font-size: clamp(1.15rem, 1.75vw, 1.6rem); line-height: 1.25; font-weight: 500; margin-bottom: 0.5em; }
+.hero__flower { width: clamp(160px, calc((var(--avail) - var(--copy-h)) * 0.95), 320px); align-self: center; }
+.hero__copy { max-width: 760px; position: relative; }
+.hero__headline { font-family: var(--font-display); font-size: clamp(1.1rem, 1.6vw, 1.5rem); line-height: 1.25; font-weight: 500; margin-bottom: 0.4em; }
 .hero__headline::first-line { background: linear-gradient(transparent 62%, var(--yellow-500) 62%); }
-.hero__intro { font-size: 1rem; color: var(--text-muted); margin-bottom: 0.7em; }
+.hero__intro { font-size: 1rem; color: var(--text-muted); margin-bottom: 0.6em; max-width: 640px; }
 .hero .pill { font-size: 0.85rem; padding: 0.35rem 0.85rem; margin-bottom: 0; }
-.hero__ctas { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 0.9rem; }
+.hero__ctas { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 0.75rem; }
 .hero .hero__ctas .btn { padding: 0.65rem 1.15rem; font-size: 0.95rem; }
 
 .hero .grow { height: var(--garden-h); margin-top: auto; flex: none; }
 
-/* portrait tablets: the side column is narrow, so copy wraps more; give it room */
+/* portrait tablets */
 @media (min-width: 701px) and (max-width: 900px) {
-  .hero__flower { width: clamp(130px, calc(var(--avail) - 360px), 230px); }
-  .hero__headline { font-size: 1.15rem; }
+  .hero__top { --copy-h: 250px; }
+  .hero__flower { width: clamp(150px, calc(var(--avail) * 0.42), 240px); }
 }
 
 /* phones: stack and scroll naturally */
@@ -248,9 +253,8 @@ main:focus { outline: none; }
   .hero { min-height: 0; padding-top: 1.25rem; --garden-h: 320px; }
   .hero__top { grid-template-columns: 1fr; gap: 1.25rem; }
   .hero__name-wrap { width: min(340px, 100%); }
-  .hero__flower { width: 210px; align-self: flex-start; margin-left: 8%; }
-  .hero__side { display: contents; }
-  .hero__flower { order: -1; }
+  .hero__flower { width: 210px; justify-self: start; margin-left: 8%; }
+  .hero__top { grid-template-areas: 'flower' 'name' 'copy'; }
   .hero .grow { margin-top: 1.5rem; }
 }
 
@@ -382,7 +386,18 @@ main:focus { outline: none; }
 
 /* ---------- Grow your own flowers ---------- */
 .grow { position: relative; height: 300px; text-align: left; touch-action: pan-y; }
-.grow__bed { list-style: none; margin: 0; padding: 0; }
+.grow__bed { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; z-index: 1; }
+.grow__slot { z-index: 1; }
+/* garden bed layers: stems behind, grass in front; clicks pass through to the flowers */
+.grow__layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.grow__layer--back { z-index: 0; }
+.grow__layer--front { z-index: 2; }
+.grow__stem, .grow__grass { position: absolute; bottom: -4px; width: auto; translate: -50% 0; transform-origin: bottom center; }
+.grow__stem { filter: brightness(0.9) saturate(0.9); opacity: 0.9; }
+.grow__stem.flip, .grow__grass.flip { scale: -1 1; }
+.grow__grass { bottom: -6px; }
+.grow__grass.grass--deep { filter: hue-rotate(12deg) brightness(0.78) saturate(1.1); }
+.grow__grass.grass--light { filter: hue-rotate(-14deg) brightness(1.08); }
 .grow__slot { position: absolute; bottom: 0; translate: -50% 0; }
 .grow__plant { display: block; padding: 0; border: 0; background: none; cursor: pointer; }
 .grow__plant:focus-visible { outline-offset: 6px; }
