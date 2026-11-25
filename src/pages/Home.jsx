@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { Art, GardenBorder, PortraitFlower, Scatter } from '../components/Art'
+import { Art, GardenBorder, NameBouquet, PortraitFlower, Scatter } from '../components/Art'
 import Stamp from '../components/Stamp'
 import ProjectIcon from '../components/ProjectIcon'
 import Reveal from '../components/Reveal'
@@ -7,6 +7,7 @@ import { projects } from '../data/projects'
 import { contact, education, experience, skills, teaching } from '../data/resume'
 import { site } from '../data/site'
 import HandName from '../components/HandName'
+import GrowGarden from '../components/GrowGarden'
 import { trackEvent } from '../analytics'
 
 function Hero() {
@@ -24,10 +25,13 @@ function Hero() {
 
       <div className="hero__inner">
         <div className="hero__top">
-          <h1 id="hero-name" className="hero__name">
-            <span className="sr-only">{site.name}</span>
-            <HandName />
-          </h1>
+          <div className="hero__name-wrap">
+            <h1 id="hero-name" className="hero__name">
+              <span className="sr-only">{site.name}</span>
+              <HandName />
+            </h1>
+            <NameBouquet />
+          </div>
           <div className="hero__flower">
             <PortraitFlower
               photo={site.photo}
@@ -212,7 +216,9 @@ function Contact() {
           <a className="btn btn--ghost" href={contact.github} target="_blank" rel="noreferrer">GitHub ↗</a>
         </div>
       </Reveal>
-      <GardenBorder className="contact__garden" variant={2} />
+      <div className="container contact__grow">
+        <GrowGarden />
+      </div>
     </section>
   )
 }

@@ -76,6 +76,27 @@ export function Scatter({ items, className = '' }) {
   )
 }
 
+/** Small flowers and petals in many colours tucked around the hand-lettered name.
+ *  Positions are % of the name's box: [name, left, top, width, rotate]. Kept clear of the letters. */
+const BOUQUET = [
+  ['magenta-star', 83, 1, 13, -12], ['petal-orange-1', 74, -2, 4.2, 10], ['petal-blue-2', 95, 24, 4.6, -20],
+  ['bud-dark', 47, -7, 6, 8], ['petal-yellow-5', 39, -5, 3.4], ['petal-pink-2', 14, -7, 4.2, 15],
+  ['petal-purple-1', 2, 39, 4, -8], ['orange-1', 89, 93, 10, 18], ['blue-bud', 72, 87, 7.5, -6],
+  ['petal-magenta-5', 63, 93, 3.6], ['petal-yellow-1', 97, 96, 3.6, 20], ['petal-blue-5', 26, 97, 3.2],
+  ['petal-orange-2', 4, 94, 4.4, -18], ['pink-flower', 99, 52, 6.5, 10],
+]
+
+export function NameBouquet() {
+  return (
+    <div className="bouquet" aria-hidden="true">
+      {BOUQUET.map(([name, left, top, w, rot = 0], i) => (
+        <Art key={i} name={name} className="bouquet__item" loading="eager"
+          style={{ left: `${left}%`, top: `${top}%`, width: `${w}%`, rotate: `${rot}deg`, '--d': `${300 + i * 60}ms` }} />
+      ))}
+    </div>
+  )
+}
+
 /** Faint painted flowers fixed behind every page, kept to the edges. */
 export function SiteBackdrop() {
   return (
