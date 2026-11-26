@@ -17,7 +17,7 @@ const POUR_MS = 950
 
 // seeded random so the garden looks the same on every visit
 const rand = (seed) => () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646
-const STEMS = ['stem-dark', 'stem-long', 'stem-light']
+const STEMS = ['stem-dark', 'stem-long', 'stem-light', 'stem-long', 'stem-dark']
 const GRASS = ['grass-tuft', 'grass-tuft', 'grass-tuft', 'grass-tuft', 'grass-tuft', 'grass-bush']
 const GREENS = ['', 'grass--deep', 'grass--light', '']
 
@@ -60,7 +60,7 @@ export default function GrowGarden({ compact = false }) {
   const canLeft = Math.max(0, Math.min(width - canW + 12, spoutX - spoutOff))
   const bubbleRight = canLeft + canW / 2 < width / 2 // bubble sits beside the can, on the roomier side
   const bubbleSide = width < 400 ? 'is-above' : bubbleRight ? 'is-right' : 'is-left' // narrow zones: above the can
-  const TIP_W = 210
+  const TIP_W = 172
   // above the can, keep the bubble inside the watering zone so it never reaches the text column
   const tipLeft = Math.max(-canLeft, Math.min((canW - TIP_W) / 2, width - canLeft - TIP_W))
   const tipStyle = bubbleSide === 'is-above' ? { left: tipLeft, right: 'auto', width: TIP_W, '--arrow': `${canLeft + canW / 2 - (canLeft + tipLeft) - 7}px` } : undefined
@@ -75,14 +75,14 @@ export default function GrowGarden({ compact = false }) {
     const span = width + 30
     const back = []
     for (let i = 0; i <= count; i++) {
-      const per = 1
+      const per = 3
       for (let k = 0; k < per; k++) {
-        const x = (i / count) * width + (rnd() - 0.5) * 18
-        back.push({ name: STEMS[Math.floor(rnd() * STEMS.length)], x, h: plantMax * (0.28 + rnd() * 0.22), rot: (rnd() - 0.5) * 14, flip: rnd() > 0.5 })
+        const x = ((i + k / per) / count) * width + (rnd() - 0.5) * 18
+        back.push({ name: STEMS[Math.floor(rnd() * STEMS.length)], x, h: plantMax * (0.32 + rnd() * 0.3), rot: (rnd() - 0.5) * 16, flip: rnd() > 0.5 })
       }
     }
     const front = []
-    const n = Math.max(12, Math.round(span / 30))
+    const n = Math.max(20, Math.round(span / 17))
     for (let k = 0; k < n; k++) {
       const x = -15 + (k / (n - 1)) * span + (rnd() - 0.5) * 10
       const name = GRASS[Math.floor(rnd() * GRASS.length)]
