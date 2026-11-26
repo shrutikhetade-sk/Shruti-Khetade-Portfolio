@@ -6,9 +6,10 @@ import WateringCan, { SPOUT } from './WateringCan'
 // Each flower grows from a bud to a full flower (images made from Shruti's own painting).
 // Drag the can, tap it, tap a flower, or use the keyboard (arrows + Enter/Space).
 
-const COLORS = ['orange', 'pink', 'blue', 'purple', 'orange', 'blue', 'pink', 'purple', 'orange']
+const COLORS = ['orange', 'pink', 'blue', 'purple', 'orange', 'blue', 'pink', 'purple', 'orange', 'pink', 'blue', 'purple', 'orange', 'blue', 'pink', 'purple']
 const LABELS = { orange: 'orange flower', pink: 'pink flower', blue: 'blue flower', purple: 'purple flower' }
-const HEIGHTS = [1, 0.86, 0.95, 0.8, 0.9, 1, 0.84, 0.92, 0.88] // a little variety in the bed
+// same height range as the bloomed bed (0.66-0.98 of the garden), so the grown garden reads as one
+const HEIGHTS = [0.95, 0.72, 0.88, 0.68, 0.98, 0.78, 0.9, 0.7, 0.84, 0.96, 0.74, 0.86, 0.69, 0.93, 0.8, 0.9]
 const STAGES = ['bud', 'bud', 'full'] // small bud -> taller bud -> full flower
 const STAGE_NAMES = ['a small bud', 'a bigger bud', 'a full flower']
 const SCALE = [0.42, 0.64, 1] // small bud -> taller bud -> full flower
@@ -40,7 +41,7 @@ export default function GrowGarden({ compact = false, bare = false }) {
     const ro = new ResizeObserver(([e]) => {
       const { width: w, height: h } = e.contentRect
       setSize({ w, h })
-      setCount(Math.max(3, Math.min(compact ? 5 : 4, Math.round(w / 120))))
+      setCount(compact ? Math.max(3, Math.min(5, Math.round(w / 90))) : Math.max(3, Math.min(COLORS.length, Math.round(w / 78))))
     })
     ro.observe(box.current)
     return () => ro.disconnect()
@@ -53,11 +54,13 @@ export default function GrowGarden({ compact = false, bare = false }) {
   const canTop = -Math.round(canH * 0.95) // the can hovers above the sprouts, drops fall onto them
   const spoutOff = (SPOUT.x / SPOUT.w) * canW
   const plantMax = Math.max(40, height - 2) // full-flower height fills the bed
-  const PAD = spoutOff - 8
+  const PAD = compact ? spoutOff - 8 : 0
   const plantX = (i) => PAD + ((i + 0.5) / count) * (width - PAD)
   const nearest = (x) => Math.max(0, Math.min(count - 1, Math.round(((x - PAD) / (width - PAD)) * count - 0.5)))
   const spoutX = dragX ?? plantX(Math.min(target, count - 1))
-  const canLeft = Math.max(0, Math.min(width - canW + 12, spoutX - spoutOff))
+  // near the left edge the can turns to face left, so its spout reaches the first flower while it stays in the zone
+  const flipCan = spoutX - spoutOff < 0
+  const canLeft = flipCan ? Math.max(0, spoutX - (canW - spoutOff)) : Math.min(width - canW + 12, spoutX - spoutOff)
   const bubbleRight = canLeft + canW / 2 < width / 2 // bubble sits beside the can, on the roomier side
   const bubbleSide = width < 400 ? 'is-above' : bubbleRight ? 'is-right' : 'is-left' // narrow zones: above the can
   const TIP_W = 172
@@ -150,7 +153,7 @@ export default function GrowGarden({ compact = false, bare = false }) {
         if (Math.abs(plantX(i) - sx) < Math.max(30, (width - PAD) / count / 2.5)) grow(i)
       }, 750)
     }
-    const x = Math.max(spoutOff - 10, Math.min(d.rect.width - 8, e.clientX - d.rect.left - d.offset))
+    const x = Math.max(compact ? spoutOff - 10 : 10, Math.min(d.rect.width - 8, e.clientX - d.rect.left - d.offset))
     d.x = x
     setDragX(x)
   }
@@ -199,7 +202,7 @@ export default function GrowGarden({ compact = false, bare = false }) {
   return (
     <div className="grow" ref={box}>
       <div
-        className={`grow__can ${pouring ? 'is-pouring' : ''} ${dragX != null ? 'is-dragging' : ''}`}
+        className={`grow__can ${pouring ? 'is-pouring' : ''} ${dragX != null ? 'is-dragging' : ''} ${flipCan ? 'is-flipped' : ''}`}
         style={{ left: canLeft, width: canW, top: canTop }}
       >
         {allGrown ? (

@@ -427,6 +427,8 @@ main:focus { outline: none; }
 }
 .grow__can.is-dragging .grow__can-btn { cursor: grabbing; }
 .grow__can.is-pouring .grow__can-btn { transform: rotate(18deg); }
+.grow__can.is-flipped .grow__can-art { transform: scaleX(-1); }
+.grow__can.is-flipped.is-pouring .grow__can-btn { transform: rotate(-18deg); transform-origin: 70% 70%; }
 .grow__can-art { width: 100%; height: auto; display: block; filter: drop-shadow(0 6px 8px rgb(59 30 53 / 0.18)); }
 .grow__tip {
   position: absolute; top: 4%; margin: 0;
