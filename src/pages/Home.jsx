@@ -8,7 +8,7 @@ import { projects } from '../data/projects'
 import { contact, education, experience, skills, teaching } from '../data/resume'
 import { site } from '../data/site'
 import HandName from '../components/HandName'
-import GrowGarden from '../components/GrowGarden'
+import GrowGarden, { BloomBed } from '../components/GrowGarden'
 import { trackEvent } from '../analytics'
 
 function Hero() {
@@ -46,8 +46,11 @@ function Hero() {
             </div>
           </div>
         </div>
-        {/* "Grow your own flowers": visitors water the painted plants */}
-        <GrowGarden />
+        {/* the garden: left part already in full bloom; right part is for visitors to water */}
+        <div className="hero__garden">
+          <BloomBed />
+          <div className="hero__grow"><GrowGarden /></div>
+        </div>
       </div>
     </section>
   )

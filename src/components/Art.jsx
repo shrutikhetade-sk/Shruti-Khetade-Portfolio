@@ -156,10 +156,12 @@ export function HeroScatter({ heroRef }) {
       })
       const blocked = [
         ...box('.hero__name-wrap', 34), ...box('.bouquet__item', 6), ...box('.portrait', 10),
-        ...box('.hero__copy > *', pad), ...box('.grow', 0), ...box('.grow__can', 60),
+        ...box('.hero__copy > *', pad), ...box('.hero__garden', 0),
+        // the can and its bubble travel above the watering zone: keep that whole area clear
+        ...box('.hero__grow').map(([l, t, r, b]) => [l - 40, t - 190, H.width, b]),
       ]
       // the garden and its can live in the bottom band; keep everything above it
-      const floor = Math.min(...box('.grow').map((b) => b[1])) - 70
+      const floor = Math.min(...box('.hero__garden').map((b) => b[1])) - 24
       const step = 16, pts = []
       for (let y = 22; y < floor; y += step)
         for (let x = 22; x < H.width - 22; x += step)

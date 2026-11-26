@@ -11,7 +11,7 @@ const LABELS = { orange: 'orange flower', pink: 'pink flower', blue: 'blue flowe
 const HEIGHTS = [1, 0.86, 0.95, 0.8, 0.9, 1, 0.84, 0.92, 0.88] // a little variety in the bed
 const STAGES = ['bud', 'bud', 'full'] // small bud -> taller bud -> full flower
 const STAGE_NAMES = ['a small bud', 'a bigger bud', 'a full flower']
-const SCALE = [0.55, 0.78, 1] // the plant also gets taller as it grows
+const SCALE = [0.42, 0.64, 1] // small bud -> taller bud -> full flower
 const MAX = STAGES.length - 1
 const POUR_MS = 950
 
@@ -23,7 +23,7 @@ const GREENS = ['', 'grass--deep', 'grass--light', '']
 
 const reduceMotion = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
 
-export default function GrowGarden() {
+export default function GrowGarden({ compact = false }) {
   const [size, setSize] = useState({ w: 0, h: 260 })
   const [count, setCount] = useState(COLORS.length)
   const [growth, setGrowth] = useState(() => COLORS.map(() => 0))
@@ -40,7 +40,7 @@ export default function GrowGarden() {
     const ro = new ResizeObserver(([e]) => {
       const { width: w, height: h } = e.contentRect
       setSize({ w, h })
-      setCount(w < 520 ? 5 : w < 860 ? 7 : COLORS.length)
+      setCount(Math.max(3, Math.min(compact ? 5 : 4, Math.round(w / 120))))
     })
     ro.observe(box.current)
     return () => ro.disconnect()
@@ -50,7 +50,7 @@ export default function GrowGarden() {
   const { w: width, h: height } = size
   const canH = Math.round(Math.min(84, Math.max(46, height * 0.62)))
   const canW = (canH * SPOUT.w) / SPOUT.h
-  const canTop = -Math.round(canH * 0.72) // the can hovers at the top edge of the bed
+  const canTop = -Math.round(canH * 0.95) // the can hovers above the sprouts, drops fall onto them
   const spoutOff = (SPOUT.x / SPOUT.w) * canW
   const plantMax = Math.max(40, height - 2) // full-flower height fills the bed
   const PAD = spoutOff - 8
@@ -59,6 +59,11 @@ export default function GrowGarden() {
   const spoutX = dragX ?? plantX(Math.min(target, count - 1))
   const canLeft = Math.max(0, Math.min(width - canW + 12, spoutX - spoutOff))
   const bubbleRight = canLeft + canW / 2 < width / 2 // bubble sits beside the can, on the roomier side
+  const bubbleSide = width < 400 ? 'is-above' : bubbleRight ? 'is-right' : 'is-left' // narrow zones: above the can
+  const TIP_W = 210
+  // above the can, keep the bubble inside the watering zone so it never reaches the text column
+  const tipLeft = Math.max(-canLeft, Math.min((canW - TIP_W) / 2, width - canLeft - TIP_W))
+  const tipStyle = bubbleSide === 'is-above' ? { left: tipLeft, right: 'auto', width: TIP_W, '--arrow': `${canLeft + canW / 2 - (canLeft + tipLeft) - 7}px` } : undefined
   const plants = COLORS.slice(0, count)
   const allGrown = plants.every((_, i) => growth[i] >= MAX)
   const plantH = (i) => plantMax * HEIGHTS[i] * SCALE[growth[i]]
@@ -73,7 +78,7 @@ export default function GrowGarden() {
       const per = 1
       for (let k = 0; k < per; k++) {
         const x = PAD - 20 + ((i + (k + 0.5) / per - 0.5) / count) * (width - PAD) + (rnd() - 0.5) * 18
-        back.push({ name: STEMS[Math.floor(rnd() * STEMS.length)], x, h: plantMax * (0.55 + rnd() * 0.35), rot: (rnd() - 0.5) * 14, flip: rnd() > 0.5 })
+        back.push({ name: STEMS[Math.floor(rnd() * STEMS.length)], x, h: plantMax * (0.28 + rnd() * 0.22), rot: (rnd() - 0.5) * 14, flip: rnd() > 0.5 })
       }
     }
     const front = []
@@ -81,7 +86,7 @@ export default function GrowGarden() {
     for (let k = 0; k < n; k++) {
       const x = PAD - 30 + (k / (n - 1)) * span + (rnd() - 0.5) * 14
       const name = GRASS[Math.floor(rnd() * GRASS.length)]
-      front.push({ name, x, h: plantMax * (name === 'grass-bush' ? 0.16 : 0.24) + rnd() * plantMax * 0.14, flip: rnd() > 0.5, tone: GREENS[Math.floor(rnd() * GREENS.length)] })
+      front.push({ name, x, h: plantMax * (name === 'grass-bush' ? 0.09 : 0.13) + rnd() * plantMax * 0.07, flip: rnd() > 0.5, tone: GREENS[Math.floor(rnd() * GREENS.length)] })
     }
     return { back, front }
   }, [width, count, plantMax, PAD])
@@ -198,13 +203,13 @@ export default function GrowGarden() {
         style={{ left: canLeft, width: canW, top: canTop }}
       >
         {allGrown ? (
-          <div className={`grow__tip grow__tip--done ${bubbleRight ? 'is-right' : 'is-left'}`} id="grow-tip">
+          <div className={`grow__tip grow__tip--done ${bubbleSide}`} id="grow-tip" style={tipStyle}>
             <strong>Your garden is in full bloom!</strong>
             <span>Thank you for visiting.</span>
             <button type="button" className="grow__replant" onClick={replant}>Replant</button>
           </div>
         ) : (
-          <p className={`grow__tip ${bubbleRight ? 'is-right' : 'is-left'}`} id="grow-tip">
+          <p className={`grow__tip ${bubbleSide}`} id="grow-tip" style={tipStyle}>
             <strong>Grow your own flowers</strong>
             <span>Drag or tap the can to water</span>
           </p>
@@ -263,6 +268,59 @@ export default function GrowGarden() {
       </div>
 
       <p className="sr-only" aria-live="polite">{message}</p>
+    </div>
+  )
+}
+
+/** The part of the garden that is already in full bloom: Shruti's painted flowers,
+ *  leafy stems and grass, packed like a real flower bed. Decorative only. */
+const BLOOMS = ['grow-orange-full', 'tulip-pink', 'grow-purple-full', 'grow-blue-full', 'orange-stem', 'grow-pink-full', 'blue-stem', 'grow-orange-full', 'grow-purple-full', 'tulip-pink', 'grow-pink-full', 'grow-blue-full']
+export function BloomBed() {
+  const box = useRef(null)
+  const [size, setSize] = useState({ w: 0, h: 0 })
+  useEffect(() => {
+    const ro = new ResizeObserver(([e]) => setSize({ w: e.contentRect.width, h: e.contentRect.height }))
+    ro.observe(box.current)
+    return () => ro.disconnect()
+  }, [])
+  const items = useMemo(() => {
+    const { w, h } = size
+    if (!w) return { back: [], flowers: [], front: [] }
+    const rnd = rand(21)
+    const n = Math.max(4, Math.round(w / 78))
+    const flowers = Array.from({ length: n }, (_, i) => ({
+      name: BLOOMS[i % BLOOMS.length],
+      x: ((i + 0.5) / n) * w + (rnd() - 0.5) * (w / n) * 0.35,
+      h: h * (0.66 + rnd() * 0.32), flip: rnd() > 0.5,
+    }))
+    const back = Array.from({ length: n + 1 }, (_, i) => ({
+      name: STEMS[Math.floor(rnd() * STEMS.length)], x: (i / n) * w + (rnd() - 0.5) * 20,
+      h: h * (0.42 + rnd() * 0.3), rot: (rnd() - 0.5) * 16, flip: rnd() > 0.5,
+    }))
+    const m = Math.max(10, Math.round(w / 30))
+    const front = Array.from({ length: m }, (_, k) => {
+      const name = GRASS[Math.floor(rnd() * GRASS.length)]
+      return { name, x: (k / (m - 1)) * w + (rnd() - 0.5) * 14, h: h * (name === 'grass-bush' ? 0.12 : 0.17) + rnd() * h * 0.1, flip: rnd() > 0.5, tone: GREENS[Math.floor(rnd() * GREENS.length)] }
+    })
+    return { back, flowers, front }
+  }, [size])
+  return (
+    <div className="bloom-bed" ref={box} aria-hidden="true">
+      <div className="grow__layer grow__layer--back">
+        {items.back.map((b, k) => (
+          <Art key={k} name={b.name} h={b.h} loading="eager" className={`grow__stem ${b.flip ? 'flip' : ''}`} style={{ left: b.x, rotate: `${b.rot}deg` }} />
+        ))}
+      </div>
+      <div className="grow__layer bloom-bed__flowers">
+        {items.flowers.map((f, k) => (
+          <Art key={k} name={f.name} h={f.h} loading="eager" className={`grow__stem bloom-bed__flower ${f.flip ? 'flip' : ''}`} style={{ left: f.x, '--d': `${k * 90}ms` }} />
+        ))}
+      </div>
+      <div className="grow__layer grow__layer--front">
+        {items.front.map((g, k) => (
+          <Art key={k} name={g.name} h={g.h} loading="eager" className={`grow__grass ${g.tone} ${g.flip ? 'flip' : ''}`} style={{ left: g.x }} />
+        ))}
+      </div>
     </div>
   )
 }

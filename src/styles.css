@@ -198,65 +198,75 @@ main:focus { outline: none; }
 .garden__item.flip { scale: -1 1; }
 
 /* ---------- Hero ----------
-   Laptop, desktop and tablet: one screen, split by height (H = screen minus nav):
-   name 60%, text 20%, garden 10%; the rest is breathing room. Big photo on the right. */
+   Layout from Shruti's sketch (one screen on laptop, desktop and tablet; H = screen minus nav):
+     left  : big hand-lettered name, then headline + intro, then the buttons
+     right : photo flower; below it the watering can and its speech bubble
+     bottom: a garden across the full width; the left part is already in full bloom,
+             the right part has the small sprouts that visitors water. */
 .hero {
   --nav-h: 71px;
-  --H: max(540px, calc(100svh - var(--nav-h)));
-  position: relative; overflow: hidden; background: var(--cream); /* hides the faint site backdrop here */
-  height: var(--H); padding-top: calc(var(--H) * 0.025);
+  --H: max(560px, calc(100svh - var(--nav-h)));
+  position: relative; overflow: hidden; background: var(--cream);
+  height: var(--H); padding-top: calc(var(--H) * 0.03);
   display: flex;
 }
 .hero__inner {
-  position: relative; z-index: 2; width: min(1500px, 100% - 3rem); margin-inline: auto;
+  position: relative; z-index: 2; width: min(1440px, 100% - 3rem); margin-inline: auto;
   display: flex; flex-direction: column;
 }
 .hero__top {
-  display: grid; grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-areas: 'name flower' 'copy flower';
-  grid-template-rows: calc(var(--H) * 0.6) calc(var(--H) * 0.2);
-  row-gap: calc(var(--H) * 0.012); column-gap: clamp(1.5rem, 4vw, 4rem);
+  display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  grid-template-areas: 'name flower' 'copy .';
+  grid-template-rows: calc(var(--H) * 0.44) auto;
+  row-gap: calc(var(--H) * 0.015); column-gap: clamp(1.5rem, 4vw, 4rem);
 }
 .hero__name-wrap { grid-area: name; align-self: center; position: relative;
-  /* the lettering is 599x540; leave ~6% for petals above and below */
-  width: min(100%, calc(var(--H) * 0.6 * 0.94 * 1.109)); }
+  width: min(100%, calc(var(--H) * 0.44 * 0.92 * 1.109)); }
 .hero__name { margin: 0; line-height: 0; }
 .bouquet { position: absolute; inset: 0; pointer-events: none; }
 .bouquet__item { position: absolute; height: auto; translate: -50% -50%; animation: bloom 0.9s var(--ease) both; animation-delay: var(--d, 0ms); }
 .hand-name { display: block; width: 100%; height: auto; overflow: visible; }
 
-.hero__flower { grid-area: flower; align-self: center; width: min(36vw, calc(var(--H) * 0.66), 560px); }
-.hero__copy { grid-area: copy; align-self: center; position: relative; max-width: 820px; }
+.hero__flower { grid-area: flower; align-self: center; justify-self: center; width: min(32vw, calc(var(--H) * 0.44), 420px); }
+.hero__copy { grid-area: copy; position: relative; max-width: 720px; }
 .hero__headline { font-family: var(--font-display); font-size: clamp(1.05rem, 2.7svh, 1.6rem); line-height: 1.2; font-weight: 500; margin-bottom: 0.3em; }
 .hero__headline::first-line { background: linear-gradient(transparent 62%, var(--yellow-500) 62%); }
-.hero__intro { font-size: clamp(0.85rem, 1.95svh, 1.05rem); line-height: 1.45; color: var(--text-muted); margin-bottom: 0.55em; max-width: 680px; }
+.hero__intro { font-size: clamp(0.85rem, 1.95svh, 1.05rem); line-height: 1.45; color: var(--text-muted); margin-bottom: 0.7em; max-width: 640px; }
 .hero__ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin: 0; }
-.hero .hero__ctas .btn { padding: clamp(0.45rem, 1.2svh, 0.65rem) 1.1rem; font-size: clamp(0.85rem, 1.9svh, 0.95rem); }
+.hero .hero__ctas .btn { padding: clamp(0.45rem, 1.2svh, 0.7rem) 1.2rem; font-size: clamp(0.85rem, 1.9svh, 1rem); }
 .hero .pill { font-size: clamp(0.75rem, 1.6svh, 0.85rem); padding: 0.3rem 0.8rem; margin: 0; }
-/* in the hero the short availability line keeps the text block to one row of buttons */
+/* in the hero the short availability line keeps the buttons on one row (screen readers get the full line) */
 .hero .pill__long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .pill__short { display: none; }
 .hero .pill__short { display: inline; }
-@media (max-width: 700px) { .hero .pill__long { position: static; width: auto; height: auto; clip: auto; white-space: normal; } .hero .pill__short { display: none; } }
 
-/* the garden bed: 10% of the screen, at the very bottom; the can hovers just above it */
-.hero .grow { height: calc(var(--H) * 0.1); margin-top: auto; flex: none; }
+/* garden across the bottom: bloomed bed under the left column, watering zone under the right */
+.hero__garden {
+  display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); column-gap: 0;
+  height: calc(var(--H) * 0.24); margin-top: auto; flex: none;
+}
+.hero__grow, .hero .grow { height: 100%; }
+.bloom-bed { position: relative; height: 100%; }
+.bloom-bed__flowers { z-index: 1; }
+.bloom-bed__flower { filter: none; opacity: 1; animation: bloom 0.9s var(--ease) both; animation-delay: var(--d, 0ms); }
 
-/* tablets: the text runs full width under the name and photo */
-@media (min-width: 701px) and (max-width: 1180px) {
-  .hero__top { grid-template-areas: 'name flower' 'copy copy'; }
-  .hero__flower { width: min(36vw, calc(var(--H) * 0.56)); }
-  .hero__copy { max-width: none; }
+/* tablets: a little less photo so the name keeps its size */
+@media (min-width: 701px) and (max-width: 1100px) {
+  .hero__intro { font-size: 0.9rem; }
+  .hero__headline { font-size: 1.1rem; }
+  .hero__flower { width: min(34vw, calc(var(--H) * 0.4)); }
 }
 
-/* phones: stack and scroll naturally */
+/* phones: stack and scroll naturally; only the watering zone is shown */
 @media (max-width: 700px) {
   .hero { height: auto; padding-top: 1.25rem; --H: 760px; }
   .hero__top { grid-template-columns: 1fr; grid-template-rows: none; grid-template-areas: 'flower' 'name' 'copy'; row-gap: 1.25rem; }
   .hero__name-wrap { width: min(340px, 100%); }
   .hero__flower { width: 210px; justify-self: start; margin-left: 8%; }
   .hero__headline { font-size: 1.15rem; } .hero__intro { font-size: 1rem; }
-  .hero .grow { height: 110px; margin-top: 130px; }
+  .hero__garden { grid-template-columns: 1fr; height: 190px; margin-top: 215px; }
+  .hero .pill__long { position: static; width: auto; height: auto; clip: auto; white-space: normal; } .hero .pill__short { display: none; }
+  .bloom-bed { display: none; }
 }
 
 /* ---------- Sections ---------- */
@@ -423,6 +433,8 @@ main:focus { outline: none; }
 }
 .grow__tip.is-right { left: calc(100% + 14px); }
 .grow__tip.is-left { right: calc(100% + 14px); }
+.grow__tip.is-above { top: auto; bottom: calc(100% + 14px); right: -8px; }
+.grow__tip.is-above::after { top: auto; bottom: -8.5px; left: var(--arrow, 50%); border-right: 2px solid var(--plum-500); border-bottom: 2px solid var(--plum-500); }
 .grow__tip strong { display: block; font-family: var(--font-display); font-size: 1.02rem; color: var(--plum-900); }
 .grow__tip::after {
   content: ''; position: absolute; top: 22px; width: 13px; height: 13px; rotate: 45deg; background: #fff;
