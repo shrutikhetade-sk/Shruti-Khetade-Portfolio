@@ -72,19 +72,19 @@ export default function GrowGarden({ compact = false }) {
   const bed = useMemo(() => {
     if (!width) return { back: [], front: [] }
     const rnd = rand(7)
-    const span = width - PAD + 40
+    const span = width + 30
     const back = []
     for (let i = 0; i <= count; i++) {
       const per = 1
       for (let k = 0; k < per; k++) {
-        const x = PAD - 20 + ((i + (k + 0.5) / per - 0.5) / count) * (width - PAD) + (rnd() - 0.5) * 18
+        const x = (i / count) * width + (rnd() - 0.5) * 18
         back.push({ name: STEMS[Math.floor(rnd() * STEMS.length)], x, h: plantMax * (0.28 + rnd() * 0.22), rot: (rnd() - 0.5) * 14, flip: rnd() > 0.5 })
       }
     }
     const front = []
     const n = Math.max(12, Math.round(span / 30))
     for (let k = 0; k < n; k++) {
-      const x = PAD - 30 + (k / (n - 1)) * span + (rnd() - 0.5) * 14
+      const x = -15 + (k / (n - 1)) * span + (rnd() - 0.5) * 10
       const name = GRASS[Math.floor(rnd() * GRASS.length)]
       front.push({ name, x, h: plantMax * (name === 'grass-bush' ? 0.09 : 0.13) + rnd() * plantMax * 0.07, flip: rnd() > 0.5, tone: GREENS[Math.floor(rnd() * GREENS.length)] })
     }
@@ -290,7 +290,7 @@ export function BloomBed() {
     const n = Math.max(4, Math.round(w / 78))
     const flowers = Array.from({ length: n }, (_, i) => ({
       name: BLOOMS[i % BLOOMS.length],
-      x: ((i + 0.5) / n) * w + (rnd() - 0.5) * (w / n) * 0.35,
+      x: w * 0.03 + (i / (n - 1)) * w * 0.97 + (rnd() - 0.5) * (w / n) * 0.3,
       h: h * (0.66 + rnd() * 0.32), flip: rnd() > 0.5,
     }))
     const back = Array.from({ length: n + 1 }, (_, i) => ({
@@ -300,7 +300,7 @@ export function BloomBed() {
     const m = Math.max(10, Math.round(w / 30))
     const front = Array.from({ length: m }, (_, k) => {
       const name = GRASS[Math.floor(rnd() * GRASS.length)]
-      return { name, x: (k / (m - 1)) * w + (rnd() - 0.5) * 14, h: h * (name === 'grass-bush' ? 0.12 : 0.17) + rnd() * h * 0.1, flip: rnd() > 0.5, tone: GREENS[Math.floor(rnd() * GREENS.length)] }
+      return { name, x: (k / (m - 1)) * (w + 15) + (rnd() - 0.5) * 10, h: h * (name === 'grass-bush' ? 0.12 : 0.17) + rnd() * h * 0.1, flip: rnd() > 0.5, tone: GREENS[Math.floor(rnd() * GREENS.length)] }
     })
     return { back, flowers, front }
   }, [size])
