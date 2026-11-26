@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Art, GardenBorder, HeroScatter, NameBouquet, PortraitFlower } from '../components/Art'
 import Stamp from '../components/Stamp'
@@ -8,11 +8,18 @@ import { projects } from '../data/projects'
 import { contact, education, experience, skills, teaching } from '../data/resume'
 import { site } from '../data/site'
 import HandName from '../components/HandName'
-import GrowGarden, { BloomBed } from '../components/GrowGarden'
+import GrowGarden, { BloomBed, GrowModal } from '../components/GrowGarden'
 import { trackEvent } from '../analytics'
 
 function Hero() {
   const heroRef = useRef(null)
+  const [isPhone, setIsPhone] = useState(() => typeof matchMedia !== 'undefined' && matchMedia('(max-width: 700px)').matches)
+  useEffect(() => {
+    const mq = matchMedia('(max-width: 700px)')
+    const on = () => setIsPhone(mq.matches)
+    mq.addEventListener('change', on)
+    return () => mq.removeEventListener('change', on)
+  }, [])
   return (
     <section className="hero" aria-labelledby="hero-name" ref={heroRef}>
       <HeroScatter heroRef={heroRef} />
@@ -47,9 +54,12 @@ function Hero() {
           </div>
         </div>
         {/* the garden: left part already in full bloom; right part is for visitors to water */}
+        {/* one continuous garden. Desktop/tablet: full-bloom flowers on the left, small buds to water on the
+            right. Phones: the full garden, with the watering game opened from a button. */}
+        {isPhone && <GrowModal />}
         <div className="hero__garden">
-          <BloomBed />
-          <div className="hero__grow"><GrowGarden /></div>
+          <BloomBed bloomUntil={isPhone ? 1 : 0.585} />
+          {!isPhone && <div className="hero__grow"><GrowGarden bare /></div>}
         </div>
       </div>
     </section>

@@ -23,7 +23,7 @@ const GREENS = ['', 'grass--deep', 'grass--light', '']
 
 const reduceMotion = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
 
-export default function GrowGarden({ compact = false }) {
+export default function GrowGarden({ compact = false, bare = false }) {
   const [size, setSize] = useState({ w: 0, h: 260 })
   const [count, setCount] = useState(COLORS.length)
   const [growth, setGrowth] = useState(() => COLORS.map(() => 0))
@@ -238,12 +238,12 @@ export default function GrowGarden({ compact = false }) {
         </div>
       )}
 
-      <div className="grow__layer grow__layer--back" aria-hidden="true">
+      {!bare && <div className="grow__layer grow__layer--back" aria-hidden="true">
         {bed.back.map((b, k) => (
           <Art key={k} name={b.name} h={b.h} loading="eager" className={`grow__stem ${b.flip ? 'flip' : ''}`}
             style={{ left: b.x, rotate: `${b.rot}deg` }} />
         ))}
-      </div>
+      </div>}
 
       <ul className="grow__bed">
         {plants.map((c, i) => (
@@ -261,11 +261,11 @@ export default function GrowGarden({ compact = false }) {
         ))}
       </ul>
 
-      <div className="grow__layer grow__layer--front" aria-hidden="true">
+      {!bare && <div className="grow__layer grow__layer--front" aria-hidden="true">
         {bed.front.map((g, k) => (
           <Art key={k} name={g.name} h={g.h} loading="eager" className={`grow__grass ${g.tone} ${g.flip ? 'flip' : ''}`} style={{ left: g.x }} />
         ))}
-      </div>
+      </div>}
 
       <p className="sr-only" aria-live="polite">{message}</p>
     </div>
@@ -275,7 +275,7 @@ export default function GrowGarden({ compact = false }) {
 /** The part of the garden that is already in full bloom: Shruti's painted flowers,
  *  leafy stems and grass, packed like a real flower bed. Decorative only. */
 const BLOOMS = ['grow-orange-full', 'tulip-pink', 'grow-purple-full', 'grow-blue-full', 'orange-stem', 'grow-pink-full', 'blue-stem', 'grow-orange-full', 'grow-purple-full', 'tulip-pink', 'grow-pink-full', 'grow-blue-full']
-export function BloomBed() {
+export function BloomBed({ bloomUntil = 1 }) {
   const box = useRef(null)
   const [size, setSize] = useState({ w: 0, h: 0 })
   useEffect(() => {
@@ -287,23 +287,28 @@ export function BloomBed() {
     const { w, h } = size
     if (!w) return { back: [], flowers: [], front: [] }
     const rnd = rand(21)
-    const n = Math.max(4, Math.round(w / 78))
+    const fw = w * bloomUntil // bloomed flowers stop where the watering part begins
+    const n = Math.max(3, Math.round(fw / 78))
+    const nb = Math.max(4, Math.round(w / 78))
     const flowers = Array.from({ length: n }, (_, i) => ({
       name: BLOOMS[i % BLOOMS.length],
-      x: w * 0.03 + (i / (n - 1)) * w * 0.97 + (rnd() - 0.5) * (w / n) * 0.3,
+      x: fw * 0.03 + (i / Math.max(1, n - 1)) * fw * (bloomUntil < 1 ? 0.92 : 0.94) + (rnd() - 0.5) * (fw / n) * 0.3,
       h: h * (0.66 + rnd() * 0.32), flip: rnd() > 0.5,
     }))
-    const back = Array.from({ length: n + 1 }, (_, i) => ({
-      name: STEMS[Math.floor(rnd() * STEMS.length)], x: (i / n) * w + (rnd() - 0.5) * 20,
-      h: h * (0.42 + rnd() * 0.3), rot: (rnd() - 0.5) * 16, flip: rnd() > 0.5,
+    // one continuous row of leafy stems and ferns across the whole garden
+    const back = Array.from({ length: nb * 2 + 1 }, (_, i) => ({
+      name: STEMS[Math.floor(rnd() * STEMS.length)], x: (i / (nb * 2)) * w + (rnd() - 0.5) * 16,
+      h: h * (0.36 + rnd() * 0.34), rot: (rnd() - 0.5) * 16, flip: rnd() > 0.5,
     }))
-    const m = Math.max(10, Math.round(w / 30))
+    const m = Math.max(14, Math.round(w / 20))
     const front = Array.from({ length: m }, (_, k) => {
       const name = GRASS[Math.floor(rnd() * GRASS.length)]
-      return { name, x: (k / (m - 1)) * (w + 15) + (rnd() - 0.5) * 10, h: h * (name === 'grass-bush' ? 0.12 : 0.17) + rnd() * h * 0.1, flip: rnd() > 0.5, tone: GREENS[Math.floor(rnd() * GREENS.length)] }
+      const x = -10 + (k / (m - 1)) * (w + 20) + (rnd() - 0.5) * 10
+      const low = x > fw ? 0.6 : 1 // shorter grass where the small buds grow, so they stay visible
+      return { name, x, h: (h * (name === 'grass-bush' ? 0.12 : 0.17) + rnd() * h * 0.08) * low, flip: rnd() > 0.5, tone: GREENS[Math.floor(rnd() * GREENS.length)] }
     })
     return { back, flowers, front }
-  }, [size])
+  }, [size, bloomUntil])
   return (
     <div className="bloom-bed" ref={box} aria-hidden="true">
       <div className="grow__layer grow__layer--back">
@@ -322,5 +327,34 @@ export function BloomBed() {
         ))}
       </div>
     </div>
+  )
+}
+
+/** Phones: a small "Grow your own flowers" button that opens the watering garden in a modal. */
+export function GrowModal() {
+  const dlg = useRef(null)
+  const [open, setOpen] = useState(false)
+  const show = () => { setOpen(true); dlg.current?.showModal() }
+  const close = () => dlg.current?.close()
+  return (
+    <>
+      <button type="button" className="grow-open" onClick={show}>
+        <span aria-hidden="true">🌱</span> Grow your own flowers
+      </button>
+      <dialog
+        ref={dlg}
+        className="grow-modal"
+        aria-labelledby="grow-modal-title"
+        onClose={() => setOpen(false)}
+        onClick={(e) => e.target === dlg.current && close()}
+      >
+        <div className="grow-modal__head">
+          <h2 id="grow-modal-title">Grow your own flowers</h2>
+          <button type="button" className="grow-modal__close" onClick={close} aria-label="Close">✕</button>
+        </div>
+        <p className="grow-modal__hint">Drag or tap the watering can, or tap a bud, to water it.</p>
+        <div className="grow-modal__garden">{open && <GrowGarden compact />}</div>
+      </dialog>
+    </>
   )
 }
