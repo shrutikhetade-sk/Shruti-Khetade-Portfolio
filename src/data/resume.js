@@ -51,7 +51,7 @@ export const experience = [
 
 export const teaching = [
   { role: 'Graduate Course Aide', org: 'UMD College of Information — INST402 & INST630', dates: 'Fall 2026' },
-  { role: 'Grader', org: 'UMD — ENPM662 (Robotics)', dates: 'Fall 2026' },
+  { role: 'Graduate Course Aide', org: 'UMD College of Information — INST204', dates: 'Summer 2026' },
 ]
 
 export const education = [
