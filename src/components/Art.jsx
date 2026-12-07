@@ -1,5 +1,5 @@
 // Shruti's own painted flowers and plants (cut out from her artwork, in /public/art).
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 const BASE = import.meta.env.BASE_URL
 
@@ -102,12 +102,12 @@ const BOUQUET = [
   ['petal-pink-1', -3.8, 102.8, 3.0, -24],
 ]
 
-export function NameBouquet() {
+export function NameBouquet({ delay = 0 }) {
   return (
     <div className="bouquet" aria-hidden="true">
       {BOUQUET.map(([name, left, top, w, rot = 0], i) => (
-        <Art key={i} name={name} className="bouquet__item" loading="eager"
-          style={{ left: `${left}%`, top: `${top}%`, width: `${w}%`, rotate: `${rot}deg`, '--d': `${300 + i * 60}ms` }} />
+        <Sticker key={i} name={name} className="bouquet__item"
+          style={{ left: `${left}%`, top: `${top}%`, width: `${w}%`, rotate: `${rot}deg`, '--d': `${delay + 300 + i * 60}ms` }} />
       ))}
     </div>
   )
@@ -141,7 +141,7 @@ const OPEN_PIECES = [
   'petal-orange-1', 'pink-flower', 'petal-magenta-1', 'petal-blue-1', 'petal-yellow-2', 'bud-dark',
   'petal-orange-5', 'petal-pink-1', 'petal-purple-5', 'orange-1', 'petal-blue-2', 'petal-magenta-2',
 ]
-export function HeroScatter({ heroRef }) {
+export function HeroScatter({ heroRef, delay = 0 }) {
   const [items, setItems] = useState([])
   useEffect(() => {
     const hero = heroRef.current
@@ -193,9 +193,43 @@ export function HeroScatter({ heroRef }) {
   return (
     <div className="scatter hero__scatter" aria-hidden="true">
       {items.map((it, i) => (
-        <Art key={`${it.name}${i}`} name={it.name} w={it.w} loading="eager" className="scatter__item"
-          style={{ left: it.x, top: it.y, translate: '-50% -50%', rotate: `${it.rot}deg` }} />
+        <Sticker key={`${it.name}${i}`} name={it.name} w={it.w} className="scatter__item"
+          style={{ left: it.x, top: it.y, translate: '-50% -50%', rotate: `${it.rot}deg`, animationDelay: `${delay}ms` }} />
       ))}
     </div>
+  )
+}
+
+/** A painted flower or petal that visitors can pick up and move like a sticker (mouse or touch).
+ *  Purely decorative, so it stays hidden from screen readers. */
+export function Sticker({ name, className = '', style, ...rest }) {
+  const [off, setOff] = useState({ x: 0, y: 0 })
+  const [dragging, setDragging] = useState(false)
+  const start = useRef(null)
+  const down = (e) => {
+    if (e.button !== 0) return
+    e.preventDefault()
+    e.currentTarget.setPointerCapture(e.pointerId)
+    start.current = { px: e.clientX, py: e.clientY, ox: off.x, oy: off.y }
+    setDragging(true)
+  }
+  const move = (e) => {
+    const st = start.current
+    if (!st) return
+    setOff({ x: st.ox + e.clientX - st.px, y: st.oy + e.clientY - st.py })
+  }
+  const up = () => { start.current = null; setDragging(false) }
+  return (
+    <Art
+      name={name}
+      loading="eager"
+      className={`sticker ${dragging ? 'is-dragging' : ''} ${className}`}
+      style={{ ...style, transform: `translate(${off.x}px, ${off.y}px)` }}
+      onPointerDown={down}
+      onPointerMove={move}
+      onPointerUp={up}
+      onPointerCancel={up}
+      {...rest}
+    />
   )
 }

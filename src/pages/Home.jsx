@@ -7,12 +7,19 @@ import Reveal from '../components/Reveal'
 import { projects } from '../data/projects'
 import { contact, education, experience, skills, teaching } from '../data/resume'
 import { site } from '../data/site'
-import HandName from '../components/HandName'
+import HandName, { WRITE_END } from '../components/HandName'
 import GrowGarden, { BloomBed, GrowModal } from '../components/GrowGarden'
 import { trackEvent } from '../analytics'
 
+// The name "writes itself" only when someone lands on the homepage straight from a link
+// (or reloads it) — not when they come back to it by clicking the name in the header.
+let nameWritten = typeof window !== 'undefined' && window.location.pathname.replace(import.meta.env.BASE_URL, '/') !== '/'
+
 function Hero() {
   const heroRef = useRef(null)
+  const [write] = useState(() => !nameWritten && !(typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches))
+  useEffect(() => { nameWritten = true }, [])
+  const after = write ? Math.round(WRITE_END * 1000) : 0 // stickers bloom once the name is written
   const [isPhone, setIsPhone] = useState(() => typeof matchMedia !== 'undefined' && matchMedia('(max-width: 700px)').matches)
   useEffect(() => {
     const mq = matchMedia('(max-width: 700px)')
@@ -22,15 +29,15 @@ function Hero() {
   }, [])
   return (
     <section className="hero" aria-labelledby="hero-name" ref={heroRef}>
-      <HeroScatter heroRef={heroRef} />
+      <HeroScatter heroRef={heroRef} delay={after} />
       <div className="hero__inner">
         <div className="hero__top">
           <div className="hero__name-wrap">
             <h1 id="hero-name" className="hero__name">
               <span className="sr-only">{site.name}</span>
-              <HandName />
+              <HandName write={write} />
             </h1>
-            <NameBouquet />
+            <NameBouquet delay={after} />
           </div>
           <div className="hero__flower">
             <PortraitFlower
