@@ -182,7 +182,7 @@ main:focus { outline: none; }
 .portrait__accent--a { width: 26%; left: -3%; bottom: -3%; rotate: -14deg; animation-delay: 0.25s; }
 .portrait__accent--b { width: 22%; right: -2%; top: 2%; animation-delay: 0.4s; }
 .portrait__center {
-  position: absolute; left: 50%; top: 50%; width: 40%; aspect-ratio: 1; translate: -50% -50%;
+  position: absolute; left: 50%; top: 50%; width: 52%; aspect-ratio: 1; translate: -50% -50%;
   border-radius: 50%; overflow: hidden; background: #fff8e6;
   border: 6px solid var(--yellow-500); display: grid; place-items: center;
   box-shadow: 0 6px 18px rgb(59 30 53 / 0.25);
@@ -217,17 +217,17 @@ main:focus { outline: none; }
 .hero__top {
   display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
   grid-template-areas: 'name flower' 'copy .';
-  grid-template-rows: calc(var(--H) * 0.5) auto;
+  grid-template-rows: calc(var(--H) * 0.57) auto;
   row-gap: calc(var(--H) * 0.015); column-gap: clamp(1.5rem, 4vw, 4rem);
 }
 .hero__name-wrap { grid-area: name; align-self: center; position: relative;
-  width: min(100%, calc(var(--H) * 0.5 * 0.93 * 1.109)); }
+  width: min(100%, calc(var(--H) * 0.57 * 0.95 * 1.109)); }
 .hero__name { margin: 0; line-height: 0; }
 .bouquet { position: absolute; inset: 0; pointer-events: none; }
 .bouquet__item { position: absolute; height: auto; translate: -50% -50%; animation: bloom 0.9s var(--ease) both; animation-delay: var(--d, 0ms); }
 .hand-name { display: block; width: 100%; height: auto; overflow: visible; }
 
-.hero__flower { grid-area: flower; align-self: center; justify-self: center; width: min(32vw, calc(var(--H) * 0.44), 420px); }
+.hero__flower { grid-area: flower; align-self: center; justify-self: center; width: min(38vw, calc(var(--H) * 0.6), 560px); }
 .hero__copy { grid-area: copy; position: relative; max-width: 720px; }
 .hero__headline { font-family: var(--font-display); font-size: clamp(1.05rem, 2.7svh, 1.6rem); line-height: 1.2; font-weight: 500; margin-bottom: 0.3em; }
 .hero__headline::first-line { background: linear-gradient(transparent 62%, var(--yellow-500) 62%); }
@@ -258,7 +258,9 @@ main:focus { outline: none; }
 @media (min-width: 701px) and (max-width: 1100px) {
   .hero__intro { font-size: 0.9rem; }
   .hero__headline { font-size: 1.1rem; }
-  .hero__flower { width: min(34vw, calc(var(--H) * 0.4)); }
+  .hero__flower { width: min(36vw, calc(var(--H) * 0.48)); }
+  .hero__top { grid-template-rows: calc(var(--H) * 0.5) auto; }
+  .hero__name-wrap { width: min(100%, calc(var(--H) * 0.5 * 0.95 * 1.109)); }
 }
 
 /* phones: stack and scroll naturally; only the watering zone is shown */
