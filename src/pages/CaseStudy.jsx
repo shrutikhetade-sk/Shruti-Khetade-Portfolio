@@ -3,6 +3,7 @@ import Stamp from '../components/Stamp'
 import ProjectIcon from '../components/ProjectIcon'
 import Reveal from '../components/Reveal'
 import NotFound from './NotFound'
+import CaseBlocks from '../components/CaseBlocks'
 import { caseStudySections, getProject, projects } from '../data/projects'
 
 export default function CaseStudy() {
@@ -13,6 +14,7 @@ export default function CaseStudy() {
   const i = projects.indexOf(p)
   const prev = projects[(i - 1 + projects.length) % projects.length]
   const next = projects[(i + 1) % projects.length]
+  const sections = p.sections || caseStudySections
   const meta = [
     ['Role', p.role],
     ['Team', p.team],
@@ -56,22 +58,24 @@ export default function CaseStudy() {
         <nav className="cs__toc" aria-label="On this page">
           <p className="cs__toc-title">Trail map</p>
           <ol>
-            {caseStudySections.map((s) => (
+            {sections.map((s) => (
               <li key={s.id}><a href={`#${s.id}`}>{s.label}</a></li>
             ))}
           </ol>
         </nav>
         <div className="cs__content">
-          {caseStudySections.map((s, n) => (
+          {sections.map((s, n) => (
             <Reveal as="section" id={s.id} key={s.id} className="cs__section" aria-labelledby={`${s.id}-h`}>
               <p className="cs__step">Stop {n + 1}</p>
               <h2 id={`${s.id}-h`}>{s.label}</h2>
+              {s.blocks ? <CaseBlocks blocks={s.blocks} /> : (<>
               <div className="placeholder">
                 <p><strong>Content coming soon.</strong> {s.prompt}</p>
               </div>
               <div className={`placeholder placeholder--image ${p.nda ? 'placeholder--nda' : ''}`} role="img" aria-label={p.nda ? 'Blurred visual, under NDA' : 'Image placeholder'}>
                 <span>{p.nda ? 'Visual blurred · NDA' : 'Visual placeholder'}</span>
               </div>
+              </>)}
             </Reveal>
           ))}
         </div>

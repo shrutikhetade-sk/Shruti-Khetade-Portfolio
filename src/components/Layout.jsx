@@ -3,6 +3,7 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { Art, SiteBackdrop } from './Art'
 import { trackEvent, trackPage } from '../analytics'
 import { contact } from '../data/resume'
+import { site } from '../data/site'
 
 const links = [
   { to: '/#work', label: 'Work' },
@@ -60,9 +61,11 @@ export default function Layout() {
             <a className="nav__link" href={contact.resume} target="_blank" rel="noreferrer" onClick={() => trackEvent('resume-download')}>
               Resume
             </a>
-            <NavLink to="/parks" className="btn btn--park">
-              <span aria-hidden="true">⛰</span> Park Mode
-            </NavLink>
+            {site.parkModeLive && (
+              <NavLink to="/parks" className="btn btn--park">
+                <span aria-hidden="true">⛰</span> Park Mode
+              </NavLink>
+            )}
           </nav>
         </div>
       </header>

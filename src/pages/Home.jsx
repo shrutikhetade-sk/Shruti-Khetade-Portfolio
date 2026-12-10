@@ -51,7 +51,7 @@ function Hero() {
             <p className="hero__intro">{site.intro}</p>
             <div className="hero__ctas">
               <Link to="/#work" className="btn btn--primary">See my work ↓</Link>
-              <Link to="/parks" className="btn btn--ghost">Explore in Park Mode ⛰</Link>
+              {site.parkModeLive && <Link to="/parks" className="btn btn--ghost">Explore in Park Mode ⛰</Link>}
               <p className="pill pill--green">
                 <span className="pill__dot" aria-hidden="true" />
                 <span className="pill__long">{site.availability}</span>
@@ -110,7 +110,7 @@ function Work() {
           <h2 id="work-title" className="section__title">Case studies</h2>
           <p className="section__lede">
             Research, design and front-end work — from a natural history museum to cybersecurity
-            dashboards. Prefer to explore? Each one is also a park in <Link to="/parks">Park Mode</Link>.
+            dashboards.{site.parkModeLive && <> Prefer to explore? Each one is also a park in <Link to="/parks">Park Mode</Link>.</>}
           </p>
         </Reveal>
         <ol className="projects">

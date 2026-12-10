@@ -1,3 +1,4 @@
+import { toxicity } from './caseStudies/toxicity'
 // Case studies, in the order Shruti chose.
 // Only facts Shruti has stated are filled in. Everything marked `draft: true`
 // or left as `null` is placeholder content to write together.
@@ -62,15 +63,16 @@ export const projects = [
     short: 'Toxicity',
     kind: 'Mixed-Methods UX Research',
     summary:
-      'A team study using 6 interviews, 25 surveys and affinity mapping to understand how players experience toxicity — synthesized into personas and design recommendations.',
-    role: 'UX Researcher (team project)',
-    team: 'Research team',
-    timeline: null,
+      'A six-person UX research study on how players experience toxicity in online multiplayer games, using 26 surveys, 6 contextual interviews, affinity mapping, personas and a relationship model, ending in three design visions.',
+    role: 'UX Researcher',
+    team: '6-person team · INST710 UX Research Methods',
+    timeline: 'Fall 2025',
     stampDate: 'UMD · HCI',
     status: null,
-    tags: ['Interviews', 'Surveys', 'Affinity Mapping', 'Personas'],
+    tags: ['Surveys', 'Contextual Interviews', 'Affinity Mapping', 'Personas', 'Visioning'],
     color: 'plum',
     icon: 'controller',
+    sections: toxicity.sections,
     park: null,
   },
   {

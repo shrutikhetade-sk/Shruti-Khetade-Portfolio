@@ -11,6 +11,9 @@ export const site = {
   // GoatCounter analytics (free, cookie-free). Create a site at goatcounter.com and put its
   // code here, e.g. 'shrutikhetade' for https://shrutikhetade.goatcounter.com. Empty = off.
   goatcounter: '',
+  // Park Mode (the 3D national-parks version) is hidden from the menu and homepage until it's built.
+  // Set to true to show the links again. The /parks page itself still works.
+  parkModeLive: false,
   availabilityShort: 'Open to full-time UX roles · June 2027',
   availability: 'Open to full-time UX design, research & engineering roles from June 2027',
 }
