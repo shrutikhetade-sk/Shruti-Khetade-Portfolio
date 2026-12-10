@@ -179,7 +179,7 @@ main:focus { outline: none; }
 .portrait { position: relative; width: 100%; aspect-ratio: 1; }
 .portrait__petals { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; animation: sway 9s ease-in-out infinite, bloom 1s var(--ease) both; }
 .portrait__accent { position: absolute; animation: bloom 1s var(--ease) both; }
-.portrait__accent--a { width: 26%; left: -3%; bottom: -3%; rotate: -14deg; animation-delay: 0.25s; }
+.portrait__accent--a { width: 23%; left: -6%; bottom: 8%; rotate: -14deg; animation-delay: 0.25s; }
 .portrait__accent--b { width: 22%; right: -2%; top: 2%; animation-delay: 0.4s; }
 .portrait__center {
   position: absolute; left: 50%; top: 50%; width: 52%; aspect-ratio: 1; translate: -50% -50%;
@@ -248,7 +248,7 @@ main:focus { outline: none; }
 .bouquet__item { position: absolute; height: auto; translate: -50% -50%; animation: bloom 0.9s var(--ease) both; animation-delay: var(--d, 0ms); }
 .hand-name { display: block; width: 100%; height: auto; overflow: visible; }
 
-.hero__flower { grid-area: flower; align-self: center; justify-self: center; width: min(38vw, calc(var(--H) * 0.6), 560px); }
+.hero__flower { grid-area: flower; align-self: start; justify-self: center; margin-top: calc(var(--H) * 0.02); width: min(42vw, calc(var(--H) * 0.67), 630px); }
 .hero__copy { grid-area: copy; position: relative; max-width: 720px; }
 .hero__headline { font-family: var(--font-display); font-size: clamp(1.05rem, 2.7svh, 1.6rem); line-height: 1.2; font-weight: 500; margin-bottom: 0.3em; }
 .hero__headline::first-line { background: linear-gradient(transparent 62%, var(--yellow-500) 62%); }
@@ -279,7 +279,7 @@ main:focus { outline: none; }
 @media (min-width: 701px) and (max-width: 1100px) {
   .hero__intro { font-size: 0.9rem; }
   .hero__headline { font-size: 1.1rem; }
-  .hero__flower { width: min(36vw, calc(var(--H) * 0.48)); }
+  .hero__flower { width: min(40vw, calc(var(--H) * 0.54)); }
   .hero__top { grid-template-rows: calc(var(--H) * 0.5) auto; }
   .hero__name-wrap { width: min(100%, calc(var(--H) * 0.5 * 0.95 * 1.109)); }
 }
@@ -289,7 +289,7 @@ main:focus { outline: none; }
   .hero { height: auto; padding-top: 1.25rem; --H: 760px; }
   .hero__top { grid-template-columns: 1fr; grid-template-rows: none; grid-template-areas: 'flower' 'name' 'copy'; row-gap: 1.25rem; }
   .hero__name-wrap { width: min(340px, 100%); }
-  .hero__flower { width: 210px; justify-self: start; margin-left: 8%; }
+  .hero__flower { width: 240px; justify-self: start; margin-left: 8%; }
   .hero__headline { font-size: 1.15rem; } .hero__intro { font-size: 1rem; }
   .hero__garden { grid-template-columns: 1fr; height: 150px; margin-top: 0.75rem; }
   .hero .pill__long { position: static; width: auto; height: auto; clip: auto; white-space: normal; } .hero .pill__short { display: none; }

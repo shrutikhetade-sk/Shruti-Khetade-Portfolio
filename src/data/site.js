@@ -4,7 +4,7 @@ export const site = {
   name: 'Shruti Khetade',
   firstName: 'Shruti',
   lastName: 'Khetade',
-  photo: null, // '/headshot.jpg'
+  photo: '/headshot.webp',
   headline: 'UX designer & researcher who also builds what she designs.',
   intro:
     'M.S. Human-Computer Interaction at the University of Maryland, with 4+ years building front-end products at Capgemini and Arcon.',
