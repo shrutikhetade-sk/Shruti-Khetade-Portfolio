@@ -1,5 +1,6 @@
 import { toxicity } from './caseStudies/toxicity'
 import { mmns } from './caseStudies/mmns'
+import { snowOps } from './caseStudies/snowOps'
 // Case studies, in the order Shruti chose.
 // Only facts Shruti has stated are filled in. Everything marked `draft: true`
 // or left as `null` is placeholder content to write together.
@@ -23,6 +24,23 @@ export const projects = [
     icon: 'museum',
     park: null,
     sections: mmns.sections,
+  },
+  {
+    slug: 'snow-ops',
+    title: 'Snow Plow Operations',
+    short: 'Snow Ops',
+    kind: 'UX Design & Prototyping',
+    summary:
+      'A communication tool for the City of Bowie’s snow operations: a phone app for drivers, contractors and inspectors and a dashboard for the supervisor, designed to replace radio relays, whiteboards and paper maps.',
+    role: 'Design & Prototype Lead · Responsible AI Reviewer',
+    team: '3-person team · UMD AI Adoption Clinic',
+    timeline: 'Fall 2026',
+    stampDate: 'Fall 2026',
+    tags: ['Wireframing', 'Prototyping', 'Design System', 'Responsible AI', 'Dashboard'],
+    color: 'sky',
+    icon: 'snowflake',
+    park: null,
+    sections: snowOps.sections,
   },
   {
     slug: 'hab-cti',

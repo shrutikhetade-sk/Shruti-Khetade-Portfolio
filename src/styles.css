@@ -627,3 +627,5 @@ main:focus { outline: none; }
 .cb-figure .placeholder--image { min-height: 160px; font-size: 0.85rem; }
 .cb-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.9rem; }
 .cb-gallery .cb-figure { margin: 0.5rem 0 1rem; }
+.cb-gallery--4 { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 700px) { .cb-gallery--4 { grid-template-columns: repeat(2, 1fr); } }

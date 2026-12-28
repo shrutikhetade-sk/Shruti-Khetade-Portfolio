@@ -43,7 +43,7 @@ export default function CaseBlocks({ blocks }) {
           {b.items.map((c) => <div key={c.title} className="cb-card"><h4>{c.title}</h4><p>{c.text}</p></div>)}
         </div>)
       case 'figure': return <Img key={i} {...b} />
-      case 'gallery': return <div key={i} className="cb-gallery">{b.items.map((g) => <Img key={g.src} {...g} />)}</div>
+      case 'gallery': return <div key={i} className={b.items.length === 4 ? 'cb-gallery cb-gallery--4' : 'cb-gallery'}>{b.items.map((g) => <Img key={g.src} {...g} />)}</div>
       default: return null
     }
   })
