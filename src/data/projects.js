@@ -5,6 +5,7 @@ import { acs } from './caseStudies/acs'
 import { arcon } from './caseStudies/arcon'
 import { capgemini } from './caseStudies/capgemini'
 import { habcti } from './caseStudies/habcti'
+import { temu } from './caseStudies/temu'
 // Case studies, in the order Shruti chose.
 // Only facts Shruti has stated are filled in. Everything marked `draft: true`
 // or left as `null` is placeholder content to write together.
@@ -107,16 +108,17 @@ export const projects = [
     short: 'Temu',
     kind: 'Usability Testing & Redesign',
     summary:
-      'Moderated usability testing with 6 participants on navigation, hierarchy and accessibility, followed by three wireframe iterations to reduce clutter and pop-ups.',
+      'An expert review against Shneiderman’s Golden Rules and six moderated usability sessions on whether shoppers can buy what they came for, followed by a calmer, more accessible home screen redesign.',
     role: 'UX Researcher & Designer',
-    team: null,
-    timeline: null,
+    team: 'Individual project',
+    timeline: 'Fall 2025',
     stampDate: 'UMD · HCI',
     status: null,
-    tags: ['Usability Testing', 'Wireframing', 'Mobile'],
+    tags: ['Heuristic Evaluation', 'Usability Testing', 'Think-Aloud', 'Redesign', 'Mobile'],
     color: 'yellow',
     icon: 'tshirt',
     park: null,
+    sections: temu.sections,
   },
   {
     slug: 'arcon',
