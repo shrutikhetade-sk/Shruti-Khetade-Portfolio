@@ -1,6 +1,7 @@
 import { toxicity } from './caseStudies/toxicity'
 import { mmns } from './caseStudies/mmns'
 import { snowOps } from './caseStudies/snowOps'
+import { acs } from './caseStudies/acs'
 // Case studies, in the order Shruti chose.
 // Only facts Shruti has stated are filled in. Everything marked `draft: true`
 // or left as `null` is placeholder content to write together.
@@ -66,16 +67,17 @@ export const projects = [
     short: 'ACS',
     kind: 'Front-End Development Internship',
     summary:
-      'Designed and developed 3 responsive production pages and reusable UI components for content-heavy publishing during a CMS migration at the American Chemical Society.',
+      'Built responsive, accessible pages and validated 90+ migrated journals as ACS Publications moved to the Silverchair platform, plus researched copyediting tools for the C&EN editorial team.',
     role: 'Frontend Developer Intern',
-    team: 'Designers & developers at ACS',
+    team: 'GTS CE Team · Publications Division',
     timeline: 'May 2026 – Aug 2026',
     stampDate: 'Summer 2026',
     status: null,
-    tags: ['UI Components', 'Accessibility', 'CMS Migration'],
+    tags: ['Frontend Development', 'Figma', 'Responsive Design', 'QA Testing', 'CMS Migration', 'Tool Evaluation'],
     color: 'coral',
     icon: 'beakers',
     park: null,
+    sections: acs.sections,
   },
   {
     slug: 'toxicity',
