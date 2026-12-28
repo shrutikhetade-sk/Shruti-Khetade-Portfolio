@@ -37,8 +37,9 @@ export default function CaseStudy() {
             <p className="cs__summary">{p.summary}</p>
             {p.nda && (
               <p className="nda-note">
-                This work is under a non-disclosure agreement. Client names, data and screens are
-                left out or blurred; I'm happy to walk through the process in an interview.
+                This work is under a non-disclosure agreement. Client names and data are left out,
+                and only screens cleared for sharing are shown. I'm happy to walk through the process
+                in an interview.
               </p>
             )}
             {p.link && (

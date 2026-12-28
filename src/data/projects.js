@@ -2,6 +2,8 @@ import { toxicity } from './caseStudies/toxicity'
 import { mmns } from './caseStudies/mmns'
 import { snowOps } from './caseStudies/snowOps'
 import { acs } from './caseStudies/acs'
+import { arcon } from './caseStudies/arcon'
+import { capgemini } from './caseStudies/capgemini'
 // Case studies, in the order Shruti chose.
 // Only facts Shruti has stated are filled in. Everything marked `draft: true`
 // or left as `null` is placeholder content to write together.
@@ -121,16 +123,17 @@ export const projects = [
     short: 'Arcon',
     kind: 'UX Research & Front-End Engineering',
     summary:
-      'Interviews, contextual inquiry and usability testing with 10+ stakeholders across 3 product teams, turned into flows and Angular dashboards that cut task time by ~30%.',
-    role: 'Software Developer',
-    team: '3 cybersecurity product teams',
+      'Researched, redesigned and built the temporary server access flow for a privileged access management product, cutting task time by ~30% and raising satisfaction by ~50%, plus two security features built solo.',
+    role: 'Software Developer · UX Research',
+    team: 'Solo developer-researcher across 3 product teams',
     timeline: 'May 2023 – Jul 2025',
     stampDate: '2023 – 25',
     status: null,
-    tags: ['UX Research', 'Interaction Design', 'Angular'],
+    tags: ['Surveys', 'Interviews', 'Contextual Inquiry', 'Usability Testing', 'Angular'],
     color: 'plum',
     icon: 'shield',
     park: null,
+    sections: arcon.sections,
   },
   {
     slug: 'capgemini',
@@ -139,16 +142,17 @@ export const projects = [
     short: 'Capgemini',
     kind: 'Data-Intensive Dashboard Design',
     summary:
-      'Data-intensive dashboards for Industrial IoT platforms serving manufacturing clients, shaped by usability walkthroughs and client feedback sessions.',
+      'Led a four-person team building an Industrial IoT dashboard that turns sensor data from plants in several locations into table and graph views, shaped by what we learned on the plant floor.',
     role: 'Sr. Analyst / Software Engineer',
     team: 'Led a 4-member dev team',
     timeline: 'Nov 2020 – Apr 2023',
     stampDate: '2020 – 23',
     status: null,
-    tags: ['Dashboards', 'Data Visualization', 'Wireframes'],
+    tags: ['Dashboards', 'Data Visualization', 'Usability Walkthroughs', 'Team Lead', 'Angular'],
     color: 'green',
     icon: 'dashboard',
     park: null,
+    sections: capgemini.sections,
   },
 ]
 
