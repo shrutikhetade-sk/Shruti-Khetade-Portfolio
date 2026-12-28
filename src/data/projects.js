@@ -1,4 +1,5 @@
 import { toxicity } from './caseStudies/toxicity'
+import { mmns } from './caseStudies/mmns'
 // Case studies, in the order Shruti chose.
 // Only facts Shruti has stated are filled in. Everything marked `draft: true`
 // or left as `null` is placeholder content to write together.
@@ -11,16 +12,17 @@ export const projects = [
     short: 'MMNS',
     kind: 'UX Research & Web Design',
     summary:
-      'Website redesign and rebrand for the museum following its recent name change — a 7-month capstone with a team of six.',
-    role: 'UX Researcher & Designer',
-    team: '6-person capstone team',
+      'Redesigning the website of a newly designated, volunteer-run state museum and carrying its new name across it. A 7-month UMD iConsultancy capstone, now moving from research into design.',
+    role: 'UX Researcher',
+    team: '6-person iConsultancy team · INST755 & INST756',
     timeline: 'Nov 2026 – May 2027',
     stampDate: '2026 – 27',
     status: 'in-progress',
-    tags: ['UX Research', 'Web Design', 'Rebrand'],
+    tags: ['Usability Testing', 'Focus Group', 'Interpretation Sessions', 'Web Design', 'Rebrand'],
     color: 'green',
     icon: 'museum',
     park: null,
+    sections: mmns.sections,
   },
   {
     slug: 'hab-cti',

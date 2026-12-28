@@ -2,10 +2,10 @@ import { useState } from 'react'
 
 const base = import.meta.env.BASE_URL
 
-function Img({ src, alt, caption }) {
+function Img({ src, alt, caption, narrow }) {
   const [missing, setMissing] = useState(false)
   return (
-    <figure className="cb-figure">
+    <figure className={narrow ? 'cb-figure cb-figure--narrow' : 'cb-figure'}>
       {missing ? (
         <div className="placeholder placeholder--image" role="img" aria-label={alt}>
           <span>Image to add: public/{src}</span>
