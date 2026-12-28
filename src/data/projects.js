@@ -4,6 +4,7 @@ import { snowOps } from './caseStudies/snowOps'
 import { acs } from './caseStudies/acs'
 import { arcon } from './caseStudies/arcon'
 import { capgemini } from './caseStudies/capgemini'
+import { habcti } from './caseStudies/habcti'
 // Case studies, in the order Shruti chose.
 // Only facts Shruti has stated are filled in. Everything marked `draft: true`
 // or left as `null` is placeholder content to write together.
@@ -51,17 +52,18 @@ export const projects = [
     short: 'HAB-CTI',
     kind: 'UX Design & Project Management',
     summary:
-      'Led a 3-person iConsultancy team to turn client needs into information architecture, user flows and Figma wireframes for habctrl.info — then guided the build in React, Tailwind and WordPress.',
+      'Designed the internal page template every law and permit page on habctrl.info now follows, a brand-new searchable A–Z glossary and a lo-fi mobile base, then helped build the site in React, Tailwind and WordPress.',
     role: 'UX Designer & Project Manager',
     team: '3-person team · iConsultancy',
     timeline: 'Mar 2026 – Nov 2026',
     stampDate: '2026',
     status: null,
-    tags: ['Information Architecture', 'Figma', 'React', 'WordPress'],
+    tags: ['Information Architecture', 'Page Templates', 'Search', 'Figma', 'React', 'WordPress'],
     color: 'sky',
     icon: 'bloom',
     link: 'https://habctrl.info/',
     park: null,
+    sections: habcti.sections,
   },
   {
     slug: 'acs',

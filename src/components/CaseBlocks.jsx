@@ -22,7 +22,11 @@ export default function CaseBlocks({ blocks }) {
   return blocks.map((b, i) => {
     switch (b.type) {
       case 'lead': return <p key={i} className="cb-lead">{b.text}</p>
-      case 'p': return <p key={i} className="cb-p">{b.text}</p>
+      case 'p': return (
+        <p key={i} className="cb-p">
+          {b.text}
+          {b.link && (<>{' '}<a href={b.link.href} target="_blank" rel="noopener noreferrer">{b.link.label}</a>{b.after || ''}</>)}
+        </p>)
       case 'h3': return <h3 key={i} className="cb-h3">{b.text}</h3>
       case 'list': return <ul key={i} className="cb-list">{b.items.map((t) => <li key={t}>{t}</li>)}</ul>
       case 'stats': return (
