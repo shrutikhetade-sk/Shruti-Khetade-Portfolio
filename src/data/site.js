@@ -7,7 +7,7 @@ export const site = {
   photo: '/headshot.webp',
   headline: 'UX designer & researcher who also builds what she designs.',
   intro:
-    'M.S. Human-Computer Interaction at the University of Maryland, with 4+ years building front-end products at Capgemini and Arcon.',
+    'M.S. Human-Computer Interaction at the University of Maryland, with 4+ years building front-end products.',
   // GoatCounter analytics (free, cookie-free). Create a site at goatcounter.com and put its
   // code here, e.g. 'shrutikhetade' for https://shrutikhetade.goatcounter.com. Empty = off.
   goatcounter: '',

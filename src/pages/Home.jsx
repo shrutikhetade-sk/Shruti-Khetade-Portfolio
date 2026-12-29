@@ -132,19 +132,21 @@ function About() {
         </Reveal>
         <Reveal className="about__text" delay={100}>
           <p className="eyebrow">About me</p>
-          <h2 id="about-title" className="section__title">I speak engineer, designer, and client.</h2>
+          <h2 id="about-title" className="section__title">I painted every flower on this page.</h2>
           <p>
-            I'm Shruti — a UX designer and researcher finishing my M.S. in Human-Computer Interaction
-            at the University of Maryland. Before grad school I spent four years as a front-end
-            developer at Capgemini and Arcon Techsolutions, building dashboards for manufacturing and
-            cybersecurity teams.
+            Go ahead and water the garden, it grows. I like building things people want to poke at,
+            and also things that just work when someone is busy, tired or in a hurry.
           </p>
           <p>
-            Somewhere between shipping UI and sitting in on user calls, I realized the part I loved
-            most was figuring out <em>why</em> people got stuck. Now I combine research, design and
-            code — running interviews and usability tests, then building what we learn.
+            I'm Shruti, a UX designer and researcher finishing my M.S. in Human-Computer Interaction
+            at the University of Maryland. I spent four years writing front-end code, and somewhere
+            between shipping UI and sitting in on user calls, I realized the part I loved most was
+            figuring out <em>why</em> people got stuck. Most of the time the problem wasn't in the
+            code, it was in what nobody had asked the users. So now I ask, through interviews,
+            usability tests and sitting with people while they work, and then I design the fix and
+            build it myself.
           </p>
-          <p className="draft-note">✎ Draft — we'll refine this together.</p>
+          <p>I'm looking for full-time UX design, research and engineering roles from June 2027.</p>
         </Reveal>
       </div>
     </section>
